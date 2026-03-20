@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parkinson's Exercise Specialist — Day2 Health CPD Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#0f1c19;
+  --paper:#f7f4ef;
+  --paper2:#ede9e2;
+  --teal:#1a6b5e;
+  --teal-light:#2a9482;
+  --teal-pale:#e8f4f1;
+  --teal-mid:rgba(26,107,94,0.12);
+  --gold:#b8803a;
+  --gold-pale:#fdf5e8;
+  --coral:#c24a35;
+  --coral-pale:#fdf0ed;
+  --slate:#4a6068;
+  --text-muted:#7a8c88;
+  --border:#d8d2c8;
+  --border-light:#e8e3db;
+  --radius:12px;
+  --shadow:0 2px 12px rgba(15,28,25,0.08);
+  --shadow-lg:0 8px 40px rgba(15,28,25,0.12);
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Poppins',sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  min-height:100vh;
+}
+
+/* ── SIDEBAR NAV ── */
+.sidebar{
+  position:fixed;
+  top:0;left:0;
+  width:260px;height:100vh;
+  background:var(--ink);
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  z-index:100;
+  transition:transform 0.3s ease;
+}
+.sidebar-logo{
+  padding:28px 24px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.logo-d2{
+  font-family:'Poppins',sans-serif;
+  font-size:22px;
+  font-weight:800;
+  color:#fff;
+  letter-spacing:-0.01em;
+}
+.logo-d2 span{color:var(--teal-light);}
+.logo-course{font-size:11px;color:rgba(255,255,255,0.4);font-weight:500;margin-top:2px;text-transform:uppercase;letter-spacing:0.08em;}
+
+.nav-progress{
+  padding:16px 24px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.progress-label{font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;}
+.progress-bar{height:3px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--teal-light);border-radius:2px;transition:width 0.4s ease;width:0%;}
+.progress-text{font-size:12px;color:rgba(255,255,255,0.5);margin-top:6px;}
+
+.nav-sections{padding:12px 0;flex:1;}
+.nav-section-group{margin-bottom:4px;}
+.nav-group-label{
+  font-size:10px;text-transform:uppercase;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.25);font-weight:600;
+  padding:8px 24px 4px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 24px;
+  font-size:13px;font-weight:500;
+  color:rgba(255,255,255,0.55);
+  cursor:pointer;
+  transition:all 0.15s;
+  border-left:2px solid transparent;
+  text-decoration:none;
+}
+.nav-item:hover{color:rgba(255,255,255,0.9);background:rgba(255,255,255,0.05);}
+.nav-item.active{color:#fff;border-left-color:var(--teal-light);background:rgba(42,148,130,0.12);}
+.nav-item.completed .nav-dot{background:var(--teal-light);}
+.nav-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,0.2);flex-shrink:0;
+  transition:background 0.2s;
+}
+.nav-num{
+  font-size:10px;font-weight:700;
+  color:rgba(255,255,255,0.3);
+  width:16px;text-align:center;flex-shrink:0;
+}
+
+/* ── MAIN CONTENT ── */
+.main{
+  margin-left:260px;
+  min-height:100vh;
+}
+
+/* ── HERO ── */
+.hero{
+  background:var(--ink);
+  color:#fff;
+  padding:80px 64px 72px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-200px;right:-100px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(42,148,130,0.15) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:-80px;left:200px;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(184,128,58,0.08) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(42,148,130,0.2);
+  border:1px solid rgba(42,148,130,0.35);
+  border-radius:100px;
+  padding:5px 14px;
+  font-size:11px;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--teal-light);
+  margin-bottom:32px;
+}
+.hero h1{
+  font-family:'Poppins',sans-serif;
+  font-size:clamp(36px,5vw,60px);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-0.02em;
+  margin-bottom:20px;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--teal-light);
+}
+.hero-sub{
+  font-size:18px;color:rgba(255,255,255,0.6);
+  max-width:520px;margin-bottom:48px;font-weight:300;
+}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.hero-stat{
+  border-left:2px solid rgba(255,255,255,0.1);
+  padding-left:20px;
+}
+.hero-stat-val{font-family:'Poppins',sans-serif;font-size:28px;font-weight:600;color:#fff;letter-spacing:-0.02em;}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,0.45);margin-top:2px;}
+
+/* ── CONTENT SECTIONS ── */
+.content-section{
+  padding:64px;
+  border-bottom:1px solid var(--border-light);
+}
+.content-section:last-child{border-bottom:none;}
+
+.section-eyebrow{
+  font-size:11px;text-transform:uppercase;letter-spacing:0.1em;
+  font-weight:700;color:var(--teal);margin-bottom:8px;
+}
+.section-heading{
+  font-family:'Poppins',sans-serif;
+  font-size:clamp(24px,3vw,36px);
+  font-weight:700;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+  margin-bottom:24px;
+  line-height:1.2;
+}
+.section-intro{
+  font-size:17px;color:var(--slate);
+  max-width:640px;line-height:1.7;
+  margin-bottom:40px;
+  font-weight:300;
+}
+
+/* ── MODULE TABS ── */
+.module-tabs{
+  display:flex;gap:4px;flex-wrap:wrap;
+  margin-bottom:0;
+  border-bottom:2px solid var(--border-light);
+  padding-bottom:0;
+}
+.module-tab{
+  padding:10px 18px;
+  font-size:13px;font-weight:600;
+  border-radius:8px 8px 0 0;
+  cursor:pointer;
+  color:var(--text-muted);
+  background:transparent;
+  border:none;
+  transition:all 0.15s;
+  position:relative;
+  bottom:-2px;
+  border-bottom:2px solid transparent;
+}
+.module-tab:hover{color:var(--ink);background:var(--paper2);}
+.module-tab.active{color:var(--teal);border-bottom-color:var(--teal);background:var(--paper);}
+
+.module-panel{display:none;}
+.module-panel.active{display:block;animation:slideUp 0.2s ease;}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MODULE CONTENT ── */
+.module-wrapper{
+  background:var(--paper);
+  border:1px solid var(--border-light);
+  border-top:none;
+  border-radius:0 0 var(--radius) var(--radius);
+}
+
+.module-header-strip{
+  display:flex;align-items:center;gap:0;
+  background:var(--ink);
+  border-radius:0;
+  padding:32px 40px;
+  gap:24px;
+}
+.module-num-large{
+  font-family:'Poppins',sans-serif;
+  font-size:64px;
+  font-weight:800;
+  line-height:1;
+  color:rgba(255,255,255,0.12);
+  flex-shrink:0;
+  letter-spacing:-0.04em;
+  width:80px;
+}
+.module-header-text{}
+.module-badge{
+  display:inline-block;
+  font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  border-radius:100px;padding:3px 12px;margin-bottom:8px;
+}
+.module-title-large{
+  font-family:'Poppins',sans-serif;
+  font-size:26px;font-weight:700;
+  color:#fff;line-height:1.2;letter-spacing:-0.01em;
+  margin-bottom:6px;
+}
+.module-desc-header{font-size:14px;color:rgba(255,255,255,0.5);font-weight:300;}
+
+.module-body-content{padding:40px;}
+
+/* ── CONTENT BLOCKS ── */
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:32px;}
+@media(max-width:800px){.content-grid{grid-template-columns:1fr;}}
+
+.content-block{background:var(--paper2);border-radius:var(--radius);padding:28px;border:1px solid var(--border-light);}
+.content-block.wide{grid-column:1/-1;}
+.content-block.teal{background:var(--teal-pale);border-color:rgba(26,107,94,0.15);}
+.content-block.gold{background:var(--gold-pale);border-color:rgba(184,128,58,0.2);}
+.content-block.coral{background:var(--coral-pale);border-color:rgba(194,74,53,0.15);}
+
+.block-label{
+  font-size:10px;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.block-label.teal{color:var(--teal);}
+.block-label.gold{color:var(--gold);}
+.block-label.coral{color:var(--coral);}
+.block-label.slate{color:var(--slate);}
+
+.tl{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.tl li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:14px;line-height:1.5;color:var(--slate);
+}
+.tl li .arr{color:var(--teal);flex-shrink:0;font-size:11px;margin-top:3px;font-weight:700;}
+.tl li .arr.gold{color:var(--gold);}
+.tl li .arr.coral{color:var(--coral);}
+
+.video-pill{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 14px;
+  margin-bottom:8px;
+  font-size:13px;color:var(--slate);
+  transition:border-color 0.15s;
+}
+.video-pill:hover{border-color:var(--gold);}
+.play-btn{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:8px;color:#fff;
+}
+
+/* ── VIDEO PLACEHOLDER ── */
+.vid-block{
+  margin:28px 0;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--ink);
+  box-shadow:var(--shadow-lg);
+}
+.vid-screen{
+  position:relative;
+  width:100%;
+  padding-top:56.25%; /* 16:9 */
+  background:linear-gradient(160deg,#0f2820 0%,#081510 100%);
+  cursor:pointer;
+  overflow:hidden;
+}
+.vid-screen::before{
+  content:'';
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 50%,rgba(42,148,130,0.08) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 30%,rgba(184,128,58,0.06) 0%,transparent 50%);
+}
+/* subtle film-grain texture */
+.vid-screen::after{
+  content:'';
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;opacity:0.4;
+}
+.vid-inner{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:0;
+  transition:background 0.2s;
+}
+.vid-screen:hover .vid-inner{background:rgba(255,255,255,0.02);}
+.vid-play-ring{
+  width:72px;height:72px;border-radius:50%;
+  border:2px solid rgba(255,255,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+  transition:border-color 0.2s,transform 0.2s;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(4px);
+}
+.vid-screen:hover .vid-play-ring{
+  border-color:rgba(42,148,130,0.7);
+  transform:scale(1.06);
+  background:rgba(42,148,130,0.1);
+}
+.vid-play-triangle{
+  width:0;height:0;
+  border-top:12px solid transparent;
+  border-bottom:12px solid transparent;
+  border-left:20px solid rgba(255,255,255,0.85);
+  margin-left:4px;
+}
+.vid-screen:hover .vid-play-triangle{border-left-color:#fff;}
+.vid-label{
+  font-family:'Poppins',sans-serif;
+  font-size:17px;font-weight:600;
+  color:rgba(255,255,255,0.9);
+  text-align:center;
+  max-width:480px;
+  line-height:1.3;
+  padding:0 24px;
+  margin-bottom:10px;
+}
+.vid-sub{
+  font-size:12px;
+  color:rgba(255,255,255,0.35);
+  text-align:center;
+  letter-spacing:0.04em;
+}
+.vid-tag{
+  position:absolute;top:16px;left:16px;
+  display:flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:100px;
+  padding:4px 12px;
+  font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+}
+.vid-tag .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#e05555;
+  animation:blink 1.6s ease infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.vid-tag.coming .dot{background:var(--gold);animation:none;}
+.vid-duration{
+  position:absolute;bottom:14px;right:14px;
+  background:rgba(0,0,0,0.6);
+  border-radius:4px;padding:2px 8px;
+  font-size:11px;font-weight:600;color:rgba(255,255,255,0.7);
+  font-variant-numeric:tabular-nums;
+}
+.vid-footer{
+  padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,0.03);
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.vid-footer-left{
+  display:flex;align-items:center;gap:10px;
+}
+.vid-avatar{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--teal-light) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:#fff;font-weight:700;flex-shrink:0;
+}
+.vid-meta-title{font-size:12px;font-weight:600;color:rgba(255,255,255,0.7);}
+.vid-meta-sub{font-size:11px;color:rgba(255,255,255,0.3);}
+.vid-fitterstock{
+  font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+  color:rgba(184,128,58,0.7);
+  border:1px solid rgba(184,128,58,0.2);
+  border-radius:100px;padding:3px 10px;
+}
+
+/* grid of two smaller videos */
+.vid-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin:28px 0;
+}
+@media(max-width:700px){.vid-grid{grid-template-columns:1fr;}}
+.vid-grid .vid-block{margin:0;}
+.vid-grid .vid-play-ring{width:52px;height:52px;margin-bottom:14px;}
+.vid-grid .vid-play-triangle{border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:15px solid rgba(255,255,255,0.85);}
+.vid-grid .vid-label{font-size:14px;}
+.vid-grid .vid-screen{padding-top:62%;}
+
+/* single wide intro video */
+.vid-block.hero-vid .vid-screen{padding-top:48%;}
+.vid-block.hero-vid .vid-play-ring{width:88px;height:88px;}
+.vid-block.hero-vid .vid-label{font-size:20px;}
+.vid-block.hero-vid .vid-play-triangle{border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:24px solid rgba(255,255,255,0.85);}
+
+/* ── CALLOUT BOX ── */
+.callout{
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--teal-pale);
+  border:1px solid rgba(26,107,94,0.2);
+  border-left:3px solid var(--teal);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:18px 20px;margin-bottom:24px;
+}
+.callout-icon{font-size:20px;flex-shrink:0;}
+.callout-text{font-size:14px;color:var(--teal);line-height:1.6;}
+.callout-text strong{font-weight:600;}
+
+.callout.gold{
+  background:var(--gold-pale);
+  border-color:rgba(184,128,58,0.2);
+  border-left-color:var(--gold);
+}
+.callout.gold .callout-text{color:#8a5e24;}
+
+.callout.coral{
+  background:var(--coral-pale);
+  border-color:rgba(194,74,53,0.15);
+  border-left-color:var(--coral);
+}
+.callout.coral .callout-text{color:var(--coral);}
+
+/* ── SYMPTOMS / CARDS ── */
+.symptom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:28px;}
+.symptom-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+  transition:box-shadow 0.2s,transform 0.2s;
+}
+.symptom-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+.symptom-icon{font-size:28px;margin-bottom:10px;}
+.symptom-name{font-weight:700;font-size:14px;margin-bottom:4px;}
+.symptom-desc{font-size:13px;color:var(--text-muted);line-height:1.5;}
+
+/* ── MEDICATION STATES ── */
+.med-states{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;}
+.med-state{border-radius:var(--radius);padding:22px;}
+.med-state.on{background:#e8f4f1;border:1px solid rgba(26,107,94,0.2);}
+.med-state.off{background:#fdf0ed;border:1px solid rgba(194,74,53,0.15);}
+.med-state-label{font-weight:700;font-size:15px;margin-bottom:8px;}
+.med-state.on .med-state-label{color:var(--teal);}
+.med-state.off .med-state-label{color:var(--coral);}
+.med-state p{font-size:13px;color:var(--slate);line-height:1.5;}
+
+/* ── SESSION STRUCTURE TIMELINE ── */
+.session-timeline{margin:24px 0;}
+.session-step{
+  display:flex;align-items:stretch;gap:0;margin-bottom:0;
+}
+.session-step-aside{
+  display:flex;flex-direction:column;align-items:center;
+  width:48px;flex-shrink:0;
+}
+.session-dot{
+  width:14px;height:14px;border-radius:50%;
+  border:2px solid var(--teal);background:#fff;
+  flex-shrink:0;margin-top:4px;
+  transition:background 0.2s;
+}
+.session-step:hover .session-dot{background:var(--teal);}
+.session-line{width:2px;background:var(--border);flex:1;margin:4px 0;}
+.session-content{
+  padding:4px 0 24px 12px;flex:1;
+}
+.session-step:last-child .session-line{display:none;}
+.session-time{
+  display:inline-block;
+  font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--teal);background:var(--teal-pale);
+  border-radius:100px;padding:2px 10px;margin-bottom:6px;
+}
+.session-title{font-weight:700;font-size:15px;margin-bottom:4px;}
+.session-desc{font-size:13px;color:var(--slate);}
+
+/* ── CASE STUDIES ── */
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:32px;}
+.case-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.case-header{padding:20px 20px 16px;background:var(--ink);}
+.case-name{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.5);margin-bottom:4px;}
+.case-profile{font-family:'Poppins',sans-serif;font-size:18px;font-weight:600;color:#fff;line-height:1.3;}
+.case-body{padding:20px;}
+.case-detail{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-size:13px;}
+.case-detail-label{font-weight:600;color:var(--ink);min-width:80px;flex-shrink:0;}
+.case-detail-val{color:var(--slate);}
+.case-goals{margin-top:14px;padding-top:14px;border-top:1px solid var(--border-light);}
+.case-goals-title{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;color:var(--teal);margin-bottom:8px;}
+.case-goal{display:flex;gap:6px;font-size:13px;color:var(--slate);margin-bottom:5px;}
+.case-goal::before{content:'→';color:var(--teal);font-size:11px;margin-top:2px;flex-shrink:0;}
+
+/* ── QUIZ ── */
+.quiz-wrapper{
+  background:var(--ink);
+  border-radius:var(--radius);
+  padding:32px;
+  margin-top:8px;
+}
+.quiz-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:24px;
+}
+.quiz-title{
+  font-family:'Poppins',sans-serif;
+  font-size:18px;font-weight:600;color:#fff;
+}
+.quiz-counter{font-size:12px;color:rgba(255,255,255,0.4);}
+
+.quiz-q{font-size:15px;color:rgba(255,255,255,0.9);line-height:1.6;margin-bottom:20px;font-weight:500;}
+.quiz-options{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;}
+.quiz-option{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;padding:12px 16px;
+  cursor:pointer;font-size:14px;color:rgba(255,255,255,0.7);
+  transition:all 0.15s;
+}
+.quiz-option:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff;}
+.quiz-option.selected{background:rgba(42,148,130,0.2);border-color:var(--teal-light);color:#fff;}
+.quiz-option.correct{background:rgba(42,148,130,0.25);border-color:var(--teal-light);color:#fff;}
+.quiz-option.wrong{background:rgba(194,74,53,0.2);border-color:var(--coral);color:rgba(255,255,255,0.6);}
+.quiz-opt-letter{
+  width:24px;height:24px;border-radius:6px;
+  background:rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;
+}
+
+.quiz-feedback{
+  background:rgba(255,255,255,0.05);
+  border-radius:8px;padding:14px 16px;
+  font-size:13px;color:rgba(255,255,255,0.6);
+  margin-bottom:20px;display:none;line-height:1.6;
+}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.correct-fb{border-left:2px solid var(--teal-light);color:rgba(255,255,255,0.8);}
+.quiz-feedback.wrong-fb{border-left:2px solid var(--coral);}
+
+.quiz-btn{
+  background:var(--teal);color:#fff;
+  border:none;border-radius:8px;padding:11px 24px;
+  font-size:14px;font-weight:600;cursor:pointer;
+  transition:background 0.15s;font-family:'Poppins',sans-serif;
+}
+.quiz-btn:hover{background:var(--teal-light);}
+.quiz-btn:disabled{opacity:0.4;cursor:default;}
+.quiz-btn.next{background:rgba(255,255,255,0.1);margin-left:8px;}
+.quiz-btn.next:hover{background:rgba(255,255,255,0.15);}
+
+.quiz-score{
+  text-align:center;padding:20px;
+  display:none;
+}
+.quiz-score.show{display:block;}
+.quiz-score-num{
+  font-family:'Poppins',sans-serif;
+  font-size:52px;font-weight:800;color:var(--teal-light);
+  letter-spacing:-0.03em;
+}
+.quiz-score-label{font-size:14px;color:rgba(255,255,255,0.5);margin-top:4px;}
+.quiz-score-msg{font-size:16px;color:rgba(255,255,255,0.8);margin:16px 0;}
+
+/* ── LEARNING OBJECTIVES ── */
+.objectives{
+  background:var(--teal-pale);
+  border:1px solid rgba(26,107,94,0.15);
+  border-radius:var(--radius);
+  padding:28px;margin-bottom:32px;
+}
+.objectives h4{
+  font-family:'Poppins',sans-serif;
+  font-size:16px;font-weight:600;color:var(--teal);
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.obj-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:600px){.obj-list{grid-template-columns:1fr;}}
+.obj-item{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:13px;color:var(--teal);line-height:1.5;
+}
+.obj-check{
+  width:18px;height:18px;border-radius:4px;
+  background:var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:9px;color:#fff;margin-top:1px;
+}
+
+/* ── CUEING CARDS ── */
+.cueing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+@media(max-width:700px){.cueing-grid{grid-template-columns:1fr;}}
+.cue-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:24px;
+  text-align:center;
+}
+.cue-icon{font-size:36px;margin-bottom:12px;}
+.cue-type{font-weight:700;font-size:14px;margin-bottom:8px;color:var(--ink);}
+.cue-desc{font-size:13px;color:var(--text-muted);line-height:1.5;margin-bottom:14px;}
+.cue-examples{display:flex;flex-direction:column;gap:5px;}
+.cue-ex{
+  background:var(--paper2);border-radius:6px;
+  padding:5px 10px;font-size:12px;
+  font-style:italic;color:var(--slate);
+}
+
+/* ── EXERCISE TABLE ── */
+.ex-table{width:100%;border-collapse:separate;border-spacing:0;margin-bottom:24px;font-size:14px;}
+.ex-table th{
+  background:var(--ink);color:rgba(255,255,255,0.7);
+  padding:11px 16px;text-align:left;
+  font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+}
+.ex-table th:first-child{border-radius:8px 0 0 0;}
+.ex-table th:last-child{border-radius:0 8px 0 0;}
+.ex-table td{padding:11px 16px;border-bottom:1px solid var(--border-light);color:var(--slate);}
+.ex-table tr:last-child td{border-bottom:none;}
+.ex-table tr:hover td{background:var(--teal-pale);}
+.ex-tag{
+  display:inline-block;font-size:10px;font-weight:700;
+  border-radius:100px;padding:2px 8px;
+  text-transform:uppercase;letter-spacing:0.06em;
+}
+.ex-tag.strength{background:rgba(184,128,58,0.12);color:var(--gold);}
+.ex-tag.balance{background:rgba(26,107,94,0.1);color:var(--teal);}
+.ex-tag.mobility{background:rgba(194,74,53,0.1);color:var(--coral);}
+.ex-tag.gait{background:rgba(74,96,104,0.1);color:var(--slate);}
+
+/* ── KEY TAKEAWAYS ── */
+.takeaways{
+  background:var(--ink);
+  border-radius:var(--radius);
+  padding:32px;margin-top:32px;
+}
+.takeaways h4{
+  font-family:'Poppins',sans-serif;
+  font-size:18px;font-weight:600;color:#fff;
+  margin-bottom:18px;display:flex;align-items:center;gap:10px;
+}
+.takeaways-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:600px){.takeaways-grid{grid-template-columns:1fr;}}
+.takeaway-item{
+  display:flex;align-items:flex-start;gap:10px;
+  background:rgba(255,255,255,0.05);
+  border-radius:8px;padding:12px;
+  font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5;
+}
+.takeaway-item::before{
+  content:'✓';
+  color:var(--teal-light);font-weight:700;flex-shrink:0;
+  font-size:12px;margin-top:2px;
+}
+
+/* ── MODULE NAV BUTTONS ── */
+.module-nav-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:24px 40px;
+  border-top:1px solid var(--border-light);
+  background:var(--paper2);
+}
+.nav-btn{
+  display:flex;align-items:center;gap:8px;
+  background:var(--ink);color:#fff;
+  border:none;border-radius:8px;padding:10px 20px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  transition:opacity 0.15s;
+}
+.nav-btn:hover{opacity:0.85;}
+.nav-btn.secondary{background:transparent;color:var(--slate);border:1px solid var(--border);}
+.nav-btn.secondary:hover{border-color:var(--teal);color:var(--teal);}
+.nav-btn:disabled{opacity:0.3;cursor:default;}
+
+/* ── OVERVIEW SECTION ── */
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:32px;}
+.overview-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px;
+  text-align:center;
+  transition:box-shadow 0.2s,transform 0.2s;
+  cursor:pointer;
+}
+.overview-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+.ov-num{
+  font-family:'Poppins',sans-serif;
+  font-size:32px;font-weight:800;
+  color:var(--teal);letter-spacing:-0.03em;
+  margin-bottom:4px;
+}
+.ov-title{font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink);}
+.ov-desc{font-size:12px;color:var(--text-muted);line-height:1.4;}
+
+.partner-banner{
+  background:linear-gradient(135deg,#0f1c19 0%,#1a3530 100%);
+  border-radius:var(--radius);
+  padding:32px;
+  display:grid;grid-template-columns:1fr auto;
+  gap:24px;align-items:center;
+  margin-bottom:32px;
+}
+.partner-banner-text h3{
+  font-family:'Poppins',sans-serif;
+  font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;
+}
+.partner-banner-text p{font-size:14px;color:rgba(255,255,255,0.5);}
+.partner-logos{display:flex;align-items:center;gap:16px;}
+.partner-name{
+  font-family:'Poppins',sans-serif;
+  font-size:18px;font-weight:800;padding:10px 18px;
+  border-radius:8px;
+}
+.partner-name.d2{background:rgba(42,148,130,0.2);color:var(--teal-light);border:1px solid rgba(42,148,130,0.3);}
+.partner-name.fs{background:rgba(184,128,58,0.2);color:#e8b45a;border:1px solid rgba(184,128,58,0.3);}
+.partner-divider{color:rgba(255,255,255,0.2);font-size:20px;}
+
+/* ── AUDIENCE PILLS ── */
+.audience-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;}
+.aud-pill{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:100px;padding:8px 16px;
+  font-size:13px;font-weight:500;
+  transition:all 0.15s;
+}
+.aud-pill:hover{border-color:var(--teal);color:var(--teal);}
+.aud-icon{font-size:16px;}
+
+/* ── RISK SECTION ── */
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:28px;}
+.risk-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px;
+}
+.risk-card.high{border-top:3px solid var(--coral);}
+.risk-card.med{border-top:3px solid var(--gold);}
+.risk-indicator{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;}
+.high .risk-indicator{color:var(--coral);}
+.med .risk-indicator{color:var(--gold);}
+.risk-name{font-weight:700;font-size:14px;margin-bottom:6px;}
+.risk-desc{font-size:12px;color:var(--text-muted);line-height:1.5;}
+
+/* ── CERTIFICATION ── */
+.cert-block{
+  background:linear-gradient(135deg,var(--ink) 0%,#1e3830 100%);
+  border-radius:16px;padding:48px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cert-block::before{
+  content:'';position:absolute;
+  top:-60px;right:-60px;width:240px;height:240px;
+  background:radial-gradient(circle,rgba(42,148,130,0.15) 0%,transparent 65%);
+}
+.cert-icon{font-size:56px;margin-bottom:16px;}
+.cert-title{
+  font-family:'Poppins',sans-serif;
+  font-size:28px;font-weight:800;color:#fff;
+  margin-bottom:8px;letter-spacing:-0.02em;
+}
+.cert-subtitle{font-size:15px;color:rgba(255,255,255,0.5);margin-bottom:32px;}
+.cert-reqs{
+  display:inline-flex;flex-direction:column;gap:10px;
+  text-align:left;background:rgba(255,255,255,0.06);
+  border-radius:10px;padding:20px 28px;margin-bottom:28px;
+}
+.cert-req{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,0.7);}
+.cert-req::before{content:'✓';color:var(--teal-light);font-weight:700;}
+.cert-valid{font-size:12px;color:rgba(255,255,255,0.35);}
+
+/* ── MOBILE MENU ── */
+.mobile-menu-btn{
+  display:none;
+  position:fixed;top:16px;left:16px;z-index:200;
+  background:var(--ink);color:#fff;
+  border:none;border-radius:8px;
+  padding:10px 14px;font-size:18px;cursor:pointer;
+}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .mobile-menu-btn{display:block;}
+  .hero{padding:80px 24px 48px;}
+  .content-section{padding:40px 24px;}
+  .module-body-content{padding:24px;}
+  .module-header-strip{padding:24px;}
+}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border-light);margin:28px 0;}
+
+h3.sub{
+  font-family:'Poppins',sans-serif;
+  font-size:18px;font-weight:600;letter-spacing:-0.01em;
+  margin-bottom:14px;margin-top:28px;color:var(--ink);
+}
+p.body{font-size:15px;color:var(--slate);line-height:1.7;margin-bottom:16px;}
+strong.hl{color:var(--ink);}
+
+.badge-inline{
+  display:inline-block;
+  font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;
+  border-radius:100px;padding:2px 8px;vertical-align:middle;margin-left:4px;
+}
+.badge-inline.teal{background:var(--teal-pale);color:var(--teal);}
+.badge-inline.gold{background:var(--gold-pale);color:var(--gold);}
+
+.info-row{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--slate);margin-bottom:8px;}
+.info-row .lbl{font-weight:600;color:var(--ink);min-width:100px;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-d2">Day2 <span>Health</span></div>
+    <div class="logo-course">Parkinson's Exercise Specialist</div>
+  </div>
+  <div class="nav-progress">
+    <div class="progress-label">Course Progress</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">0 of 7 modules complete</div>
+  </div>
+  <div class="nav-sections">
+    <div class="nav-section-group">
+      <div class="nav-group-label">Introduction</div>
+      <a class="nav-item active" href="#overview" onclick="navClick(this)"><span class="nav-dot"></span>Course Overview</a>
+    </div>
+    <div class="nav-section-group">
+      <div class="nav-group-label">Modules</div>
+      <a class="nav-item" href="#m1" onclick="navClick(this)"><span class="nav-num">1</span>Understanding Parkinson's</a>
+      <a class="nav-item" href="#m2" onclick="navClick(this)"><span class="nav-num">2</span>Why Exercise Matters</a>
+      <a class="nav-item" href="#m3" onclick="navClick(this)"><span class="nav-num">3</span>Safety & Risk</a>
+      <a class="nav-item" href="#m4" onclick="navClick(this)"><span class="nav-num">4</span>Exercise Programming</a>
+      <a class="nav-item" href="#m5" onclick="navClick(this)"><span class="nav-num">5</span>Coaching & Cueing</a>
+      <a class="nav-item" href="#m6" onclick="navClick(this)"><span class="nav-num">6</span>Class Design</a>
+      <a class="nav-item" href="#m7" onclick="navClick(this)"><span class="nav-num">7</span>Case Studies</a>
+    </div>
+    <div class="nav-section-group">
+      <div class="nav-group-label">Assessment</div>
+      <a class="nav-item" href="#assessment" onclick="navClick(this)"><span class="nav-dot"></span>Final Assessment</a>
+      <a class="nav-item" href="#certificate" onclick="navClick(this)"><span class="nav-dot"></span>Certification</a>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">CPD Accredited · 4–6 Hours</div>
+  <h1>Parkinson's<br><em>Exercise Specialist</em></h1>
+  <p class="hero-sub">A professional development course for fitness specialists supporting people living with Parkinson's disease</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-val">7</div>
+      <div class="hero-stat-label">Core Modules</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">4–6h</div>
+      <div class="hero-stat-label">CPD Hours</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">35+</div>
+      <div class="hero-stat-label">Knowledge Checks</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">3</div>
+      <div class="hero-stat-label">Client Case Studies</div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="content-section" id="overview">
+  <div class="section-eyebrow">Welcome</div>
+  <h2 class="section-heading">About This Course</h2>
+
+  <div class="partner-banner">
+    <div class="partner-banner-text">
+      <h3>Day2 Health × Fitterstock</h3>
+      <p>Expert clinical content combined with professional exercise video production</p>
+    </div>
+    <div class="partner-logos">
+      <div class="partner-name d2">Day2</div>
+      <div class="partner-divider">×</div>
+      <div class="partner-name fs">Fitterstock</div>
+    </div>
+  </div>
+
+  <p class="body">This CPD course equips exercise professionals with the knowledge and practical skills to safely design and deliver exercise programmes for people living with Parkinson's disease. Whether you work in personal training, physiotherapy, group exercise, or rehabilitation, this course provides a comprehensive foundation for specialist practice.</p>
+  <p class="body">Exercise is one of the most powerful tools available for people living with Parkinson's — and trained professionals play a critical role in helping individuals remain active, confident, and independent.</p>
+
+  <div class="section-eyebrow" style="margin-top:40px;">Who This Is For</div>
+  <div class="audience-row">
+    <div class="aud-pill"><span class="aud-icon">🏋️</span>Personal Trainers</div>
+    <div class="aud-pill"><span class="aud-icon">🩺</span>Physiotherapists</div>
+    <div class="aud-pill"><span class="aud-icon">🤸</span>Group Exercise Instructors</div>
+    <div class="aud-pill"><span class="aud-icon">🧘</span>Massage Therapists</div>
+    <div class="aud-pill"><span class="aud-icon">♿</span>Rehabilitation Specialists</div>
+  </div>
+
+  <div class="section-eyebrow">Course Modules</div>
+  <div class="overview-grid">
+    <div class="overview-card" onclick="scrollToModule('m1')"><div class="ov-num">01</div><div class="ov-title">Understanding Parkinson's</div><div class="ov-desc">The clinical foundation every trainer needs</div></div>
+    <div class="overview-card" onclick="scrollToModule('m2')"><div class="ov-num">02</div><div class="ov-title">Why Exercise Matters</div><div class="ov-desc">Evidence base and key physiological benefits</div></div>
+    <div class="overview-card" onclick="scrollToModule('m3')"><div class="ov-num">03</div><div class="ov-title">Safety & Risk</div><div class="ov-desc">Falls, freezing, fatigue and risk management</div></div>
+    <div class="overview-card" onclick="scrollToModule('m4')"><div class="ov-num">04</div><div class="ov-title">Exercise Programming</div><div class="ov-desc">Designing effective, progressive programmes</div></div>
+    <div class="overview-card" onclick="scrollToModule('m5')"><div class="ov-num">05</div><div class="ov-title">Coaching & Cueing</div><div class="ov-desc">Communication techniques that improve movement</div></div>
+    <div class="overview-card" onclick="scrollToModule('m6')"><div class="ov-num">06</div><div class="ov-title">Class Design</div><div class="ov-desc">Group sessions and home programmes</div></div>
+    <div class="overview-card" onclick="scrollToModule('m7')"><div class="ov-num">07</div><div class="ov-title">Case Studies</div><div class="ov-desc">Applied programme design for real clients</div></div>
+  </div>
+</div>
+
+<!-- MODULE 1 -->
+<div class="content-section" id="m1">
+  <div class="section-eyebrow">Module 1</div>
+  <div class="module-wrapper">
+    <div class="module-header-strip" style="background:#0f1c19;">
+      <div class="module-num-large">01</div>
+      <div class="module-header-text">
+        <div class="module-badge" style="background:rgba(42,148,130,0.2);color:#2a9482;">Foundation</div>
+        <div class="module-title-large">Understanding Parkinson's Disease</div>
+        <div class="module-desc-header">The clinical knowledge exercise professionals need to work safely and effectively</div>
+      </div>
+    </div>
+    <div class="module-body-content">
+
+      <div class="objectives">
+        <h4>🎯 Learning Objectives</h4>
+        <ul class="obj-list">
+          <li class="obj-item"><span class="obj-check">✓</span>Describe what Parkinson's disease is and how it affects the brain</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Recognise the key motor and non-motor symptoms</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Understand how symptoms influence movement and exercise capacity</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Appreciate the variability of the condition between individuals</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Identify key considerations when working with Parkinson's clients</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Understand the role of medication and its timing</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">What Is Parkinson's Disease?</h3>
+      <p class="body">Parkinson's disease is a <strong class="hl">progressive neurological condition</strong> that primarily affects movement. It develops when specific nerve cells in the brain that produce <strong class="hl">dopamine</strong> begin to deteriorate and die. Dopamine is a neurotransmitter that helps regulate movement, coordination, and muscle control.</p>
+      <p class="body">When dopamine levels fall, communication between different parts of the brain that control movement becomes disrupted. Movements can become slower, smaller, less coordinated, and more difficult to initiate — gradually affecting everyday activities such as walking, turning, standing up from a chair, and maintaining balance.</p>
+
+      <div class="callout">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>Key principle:</strong> Parkinson's does not affect everyone in the same way. The severity and progression of symptoms varies widely between individuals — this is why programmes must always be <strong>individualised</strong>.</div>
+      </div>
+
+      <h3 class="sub">The Four Main Motor Symptoms</h3>
+      <div class="symptom-grid">
+        <div class="symptom-card">
+          <div class="symptom-icon">🐢</div>
+          <div class="symptom-name">Bradykinesia</div>
+          <div class="symptom-desc">Slowness in initiating and performing movement. Steps shorten, arm swing reduces, reaction times slow. Training focuses on encouraging larger, more deliberate movements.</div>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">🪨</div>
+          <div class="symptom-name">Muscle Rigidity</div>
+          <div class="symptom-desc">Increased muscle stiffness in neck, shoulders, arms and legs. Leads to reduced range of motion, posture changes, and increased energy expenditure during movement.</div>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">〰️</div>
+          <div class="symptom-name">Tremor</div>
+          <div class="symptom-desc">Often the most visible symptom, typically at rest in hands or fingers. Not everyone experiences tremor. Generally does not prevent exercise, but may affect grip and coordination.</div>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">⚖️</div>
+          <div class="symptom-name">Postural Instability</div>
+          <div class="symptom-desc">Difficulties with balance and body control. Reduced ability to maintain upright posture and recover from loss of balance. Increases falls risk as Parkinson's progresses.</div>
+        </div>
+      </div>
+
+      <h3 class="sub">Non-Motor Symptoms</h3>
+      <p class="body">Although Parkinson's is widely known for its movement-related symptoms, it also causes a variety of non-motor symptoms that significantly affect exercise participation and overall wellbeing.</p>
+      <div class="content-grid">
+        <div class="content-block">
+          <div class="block-label teal">🧠 Non-Motor Symptoms</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Fatigue — significant impact on exercise adherence</li>
+            <li><span class="arr">→</span>Sleep disturbances</li>
+            <li><span class="arr">→</span>Anxiety or depression</li>
+            <li><span class="arr">→</span>Cognitive changes and reduced processing speed</li>
+            <li><span class="arr">→</span>Reduced motivation</li>
+            <li><span class="arr">→</span>Pain or discomfort</li>
+          </ul>
+        </div>
+        <div class="content-block">
+          <div class="block-label slate">💼 Implications for Exercise</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Clients may experience fluctuating energy levels</li>
+            <li><span class="arr">→</span>Intensity adjustments may be needed session-to-session</li>
+            <li><span class="arr">→</span>A flexible and supportive coaching approach is essential</li>
+            <li><span class="arr">→</span>Mood and motivation should be considered in session design</li>
+            <li><span class="arr">→</span>Cognitive changes may require simpler instructions</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub">Medication and Movement: "On" and "Off" Periods</h3>
+      <p class="body">Many people with Parkinson's take medications that help increase dopamine activity in the brain. These medications can significantly improve movement ability, but their effects may fluctuate throughout the day.</p>
+      <div class="med-states">
+        <div class="med-state on">
+          <div class="med-state-label">✅ "On" Periods</div>
+          <p>When medication is working well and movement is easier. Exercise sessions are often most effective when scheduled during on periods, when individuals have better movement control and energy levels.</p>
+        </div>
+        <div class="med-state off">
+          <div class="med-state-label">⚠️ "Off" Periods</div>
+          <p>When medication effects wear off and symptoms become more pronounced. Trainers may notice significant differences in movement quality depending on when sessions occur relative to medication timing.</p>
+        </div>
+      </div>
+
+      <div class="section-eyebrow" style="margin-top:8px;">Module Videos</div>
+
+      <div class="vid-block hero-vid">
+        <div class="vid-screen">
+          <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+          <div class="vid-duration">~6 min</div>
+          <div class="vid-inner">
+            <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+            <div class="vid-label">Understanding Parkinson's Disease</div>
+            <div class="vid-sub">Expert clinical overview — neurologist perspective</div>
+          </div>
+        </div>
+        <div class="vid-footer">
+          <div class="vid-footer-left">
+            <div class="vid-avatar">🧠</div>
+            <div><div class="vid-meta-title">Module 1.1 — What Is Parkinson's?</div><div class="vid-meta-sub">Expert explanation · Motor symptoms · Brain mechanism</div></div>
+          </div>
+          <div class="vid-fitterstock">Fitterstock</div>
+        </div>
+      </div>
+
+      <div class="vid-grid">
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~4 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Living with Parkinson's</div>
+              <div class="vid-sub">Patient perspective</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">💬</div>
+              <div><div class="vid-meta-title">Module 1.2 — Patient Story</div><div class="vid-meta-sub">First-hand experience</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~5 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Motor Symptoms in Movement</div>
+              <div class="vid-sub">Visual demonstrations</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">🎯</div>
+              <div><div class="vid-meta-title">Module 1.3 — Symptoms & Exercise</div><div class="vid-meta-sub">Trainer coaching context</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaways">
+        <h4>📌 Key Takeaways</h4>
+        <div class="takeaways-grid">
+          <div class="takeaway-item">Parkinson's is a progressive neurological condition affecting movement due to dopamine loss</div>
+          <div class="takeaway-item">The four main motor symptoms are bradykinesia, rigidity, tremor, and postural instability</div>
+          <div class="takeaway-item">Non-motor symptoms — particularly fatigue — significantly affect exercise participation</div>
+          <div class="takeaway-item">Symptoms and progression vary significantly between individuals — always individualise</div>
+          <div class="takeaway-item">Medication timing creates "on" and "off" periods that affect movement quality</div>
+          <div class="takeaway-item">Exercise plays a vital role in maintaining mobility, function, and quality of life</div>
+        </div>
+      </div>
+
+      <!-- QUIZ M1 -->
+      <div style="margin-top:32px;">
+        <div class="section-eyebrow">Knowledge Check</div>
+        <div class="quiz-wrapper" id="quiz-m1">
+          <div class="quiz-questions-wrapper">
+            <div class="quiz-q-block active" data-q="0" data-correct="1">
+              <div class="quiz-header"><div class="quiz-title">Module 1 Quiz</div><div class="quiz-counter">Question 1 of 4</div></div>
+              <div class="quiz-q">Which neurotransmitter is primarily reduced in Parkinson's disease, leading to movement difficulties?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',0)"><span class="quiz-opt-letter">A</span>Serotonin</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',1)"><span class="quiz-opt-letter">B</span>Dopamine</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',2)"><span class="quiz-opt-letter">C</span>Adrenaline</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',3)"><span class="quiz-opt-letter">D</span>Acetylcholine</div>
+              </div>
+              <div class="quiz-feedback" id="fb-m1-0-correct correct-fb">✓ Correct. Dopamine is the neurotransmitter that helps regulate movement and coordination. Its reduction in Parkinson's disrupts communication between brain structures that control movement.</div>
+              <div class="quiz-feedback" id="fb-m1-0-wrong wrong-fb">✗ Dopamine is the correct answer. It is the neurotransmitter produced by the cells that deteriorate in Parkinson's disease, disrupting movement control.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m1',0)" id="check-m1-0">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m1',0)" id="next-m1-0" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="1" data-correct="1" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 1 Quiz</div><div class="quiz-counter">Question 2 of 4</div></div>
+              <div class="quiz-q">Bradykinesia refers to which of the following movement changes in Parkinson's?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',1)"><span class="quiz-opt-letter">A</span>Involuntary shaking of the hands</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',1)"><span class="quiz-opt-letter">B</span>Slowness in initiating and performing movement</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',1)"><span class="quiz-opt-letter">C</span>Increased muscle stiffness</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',1)"><span class="quiz-opt-letter">D</span>Difficulty maintaining balance</div>
+              </div>
+              <div class="quiz-feedback" id="fb-m1-1-correct correct-fb">✓ Correct. Bradykinesia means slowness of movement — difficulty initiating actions and reduced movement amplitude. It is one of the most common and impactful symptoms in Parkinson's.</div>
+              <div class="quiz-feedback" id="fb-m1-1-wrong wrong-fb">✗ Bradykinesia specifically refers to slowness in initiating and performing movement. Tremor is the shaking, rigidity is the stiffness, and postural instability is the balance difficulty.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m1',1)" id="check-m1-1">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m1',1)" id="next-m1-1" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="2" data-correct="0" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 1 Quiz</div><div class="quiz-counter">Question 3 of 4</div></div>
+              <div class="quiz-q">A client with Parkinson's is likely to perform better during exercise when their medication is working effectively. What is this period called?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',0)"><span class="quiz-opt-letter">A</span>An "on" period</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',0)"><span class="quiz-opt-letter">B</span>An "off" period</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',0)"><span class="quiz-opt-letter">C</span>A peak period</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',0)"><span class="quiz-opt-letter">D</span>A therapeutic window</div>
+              </div>
+              <div class="quiz-feedback" id="fb-m1-2-correct correct-fb">✓ Correct. "On" periods are when medication is working effectively and movement is easier — the best time to schedule exercise sessions where possible.</div>
+              <div class="quiz-feedback" id="fb-m1-2-wrong wrong-fb">✗ This is called an "on" period — when medication is working effectively and movement is easier. "Off" periods are when the medication effects wear off.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m1',2)" id="check-m1-2">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m1',2)" id="next-m1-2" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="3" data-correct="3" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 1 Quiz</div><div class="quiz-counter">Question 4 of 4</div></div>
+              <div class="quiz-q">Which statement best describes the variability of Parkinson's disease between individuals?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',3)"><span class="quiz-opt-letter">A</span>All people with Parkinson's follow the same progression pattern</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',3)"><span class="quiz-opt-letter">B</span>Symptoms are always dominated by tremor</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',3)"><span class="quiz-opt-letter">C</span>Parkinson's only affects people over 70</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m1',3)"><span class="quiz-opt-letter">D</span>Two people with the same diagnosis may have very different symptoms, mobility levels, and exercise tolerance</div>
+              </div>
+              <div class="quiz-feedback" id="fb-m1-3-correct correct-fb">✓ Correct. Individual variability is one of the most important principles in Parkinson's exercise. This is why programmes must always be individualised rather than standardised.</div>
+              <div class="quiz-feedback" id="fb-m1-3-wrong wrong-fb">✗ Parkinson's affects everyone differently. Two individuals with the same diagnosis may have very different symptoms, mobility, balance ability, and exercise tolerance.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m1',3)" id="check-m1-3">Check Answer</button><button class="quiz-btn next" onclick="finishQuiz('quiz-m1')" id="next-m1-3" style="display:none">See Results</button></div>
+            </div>
+            <div class="quiz-score" id="score-m1">
+              <div class="quiz-score-num" id="score-num-m1"></div>
+              <div class="quiz-score-label">Questions Correct</div>
+              <div class="quiz-score-msg" id="score-msg-m1"></div>
+              <button class="quiz-btn" onclick="scrollToModule('m2')">Continue to Module 2 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="module-nav-footer">
+      <button class="nav-btn secondary" disabled>← Previous</button>
+      <button class="nav-btn" onclick="scrollToModule('m2')">Module 2: Why Exercise Matters →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 2 -->
+<div class="content-section" id="m2">
+  <div class="section-eyebrow">Module 2</div>
+  <div class="module-wrapper">
+    <div class="module-header-strip">
+      <div class="module-num-large">02</div>
+      <div class="module-header-text">
+        <div class="module-badge" style="background:rgba(107,175,138,0.2);color:#4a9970;">Evidence Base</div>
+        <div class="module-title-large">Why Exercise Matters in Parkinson's</div>
+        <div class="module-desc-header">The science behind exercise as a core therapeutic intervention</div>
+      </div>
+    </div>
+    <div class="module-body-content">
+
+      <div class="objectives">
+        <h4>🎯 Learning Objectives</h4>
+        <ul class="obj-list">
+          <li class="obj-item"><span class="obj-check">✓</span>Understand the scientific evidence supporting exercise in Parkinson's</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Explain how exercise can improve mobility and function</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Identify key exercise categories beneficial for Parkinson's</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Recognise how exercise may support brain health and neuroplasticity</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Understand the importance of consistency and progression</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">Exercise and the Brain: Neuroplasticity</h3>
+      <p class="body">One of the most exciting areas of Parkinson's research is the relationship between exercise and brain health. Exercise may help stimulate <strong class="hl">neuroplasticity</strong> — the brain's ability to form new neural connections and adapt to changes.</p>
+      <div class="content-grid">
+        <div class="content-block teal">
+          <div class="block-label teal">🧠 What Neuroplasticity Enables</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Strengthening of existing movement pathways</li>
+            <li><span class="arr">→</span>Creation of alternative pathways for movement</li>
+            <li><span class="arr">→</span>Improved coordination and motor control</li>
+            <li><span class="arr">→</span>New ways to control movement where dopamine pathways are disrupted</li>
+          </ul>
+        </div>
+        <div class="content-block">
+          <div class="block-label slate">🔑 Why This Matters for Exercise</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Repetitive, challenging, task-specific exercise is most effective</li>
+            <li><span class="arr">→</span>Consistent exercise preserves brain plasticity over time</li>
+            <li><span class="arr">→</span>Movement learning is possible even in a progressive condition</li>
+            <li><span class="arr">→</span>Intensity and challenge matter — not just movement for its own sake</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub">Five Key Exercise Categories</h3>
+      <table class="ex-table">
+        <thead><tr><th>Category</th><th>Examples</th><th>Key Benefits</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Aerobic Exercise</strong></td><td>Walking, cycling, swimming, treadmill, dance</td><td>Gait speed, endurance, cardiovascular health, neurological support</td><td><span class="ex-tag gait">Aerobic</span></td></tr>
+          <tr><td><strong>Strength Training</strong></td><td>Sit-to-stand, squats, resistance bands, step-ups</td><td>Independence in daily activities, posture, stair climbing, fall resistance</td><td><span class="ex-tag strength">Strength</span></td></tr>
+          <tr><td><strong>Balance Training</strong></td><td>Weight shifting, single-leg balance, stepping patterns</td><td>Fall prevention, body awareness, movement confidence</td><td><span class="ex-tag balance">Balance</span></td></tr>
+          <tr><td><strong>Mobility & Flexibility</strong></td><td>Stretching, spinal mobility, shoulder/hip drills</td><td>Reduces rigidity, improves posture, supports everyday movement</td><td><span class="ex-tag mobility">Mobility</span></td></tr>
+          <tr><td><strong>Coordination & Functional</strong></td><td>Rhythm exercises, stepping patterns, reaction drills</td><td>Motor control, movement amplitude, real-world activity</td><td><span class="ex-tag gait">Functional</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout gold">
+        <span class="callout-icon">⚡</span>
+        <div class="callout-text"><strong>Exercise intensity matters:</strong> Research suggests that appropriately challenging exercise — progressive, varied, and engaging — may provide the greatest neurological benefits. Exercise should be adapted to the individual but should not be too easy.</div>
+      </div>
+
+      <h3 class="sub">Exercise Across Stages of Parkinson's</h3>
+      <div class="content-grid">
+        <div class="content-block">
+          <div class="block-label teal">Early Stages</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Maintaining fitness and activity levels</li>
+            <li><span class="arr">→</span>Preserving mobility and preventing functional decline</li>
+            <li><span class="arr">→</span>Building habits and confidence with exercise</li>
+            <li><span class="arr">→</span>Higher intensity aerobic work may be possible</li>
+          </ul>
+        </div>
+        <div class="content-block">
+          <div class="block-label slate">Later Stages</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Maintaining independence in daily activities</li>
+            <li><span class="arr">→</span>Improving balance and safety during movement</li>
+            <li><span class="arr">→</span>Preserving strength for functional tasks</li>
+            <li><span class="arr">→</span>More supported exercises, slower progressions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-eyebrow" style="margin-top:8px;">Module Videos</div>
+
+      <div class="vid-block hero-vid">
+        <div class="vid-screen">
+          <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+          <div class="vid-duration">~7 min</div>
+          <div class="vid-inner">
+            <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+            <div class="vid-label">Why Exercise Matters in Parkinson's</div>
+            <div class="vid-sub">Evidence base, neuroplasticity, and key benefits</div>
+          </div>
+        </div>
+        <div class="vid-footer">
+          <div class="vid-footer-left">
+            <div class="vid-avatar">💪</div>
+            <div><div class="vid-meta-title">Module 2.1 — The Evidence for Exercise</div><div class="vid-meta-sub">Expert summary · Physical & psychological benefits</div></div>
+          </div>
+          <div class="vid-fitterstock">Fitterstock</div>
+        </div>
+      </div>
+
+      <div class="vid-grid">
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~8 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Exercise Categories in Practice</div>
+              <div class="vid-sub">Aerobic · Strength · Balance · Mobility</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">🏃</div>
+              <div><div class="vid-meta-title">Module 2.2 — Exercise Demonstrations</div><div class="vid-meta-sub">All five categories shown</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~5 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">A Real Parkinson's Exercise Session</div>
+              <div class="vid-sub">Case example · Progress over time</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">📈</div>
+              <div><div class="vid-meta-title">Module 2.3 — Case Example</div><div class="vid-meta-sub">Seeing exercise work in practice</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaways">
+        <h4>📌 Key Takeaways</h4>
+        <div class="takeaways-grid">
+          <div class="takeaway-item">Exercise is one of the most powerful tools for supporting people with Parkinson's</div>
+          <div class="takeaway-item">Regular physical activity improves mobility, strength, balance, and mental wellbeing</div>
+          <div class="takeaway-item">Exercise may support brain health through neuroplasticity</div>
+          <div class="takeaway-item">Effective programmes combine aerobic, strength, balance, and mobility training</div>
+          <div class="takeaway-item">Consistency and progression are essential for long-term benefit</div>
+          <div class="takeaway-item">Exercise remains beneficial at all stages of the condition</div>
+        </div>
+      </div>
+
+      <!-- QUIZ M2 -->
+      <div style="margin-top:32px;">
+        <div class="section-eyebrow">Knowledge Check</div>
+        <div class="quiz-wrapper" id="quiz-m2">
+          <div class="quiz-questions-wrapper">
+            <div class="quiz-q-block active" data-q="0" data-correct="2">
+              <div class="quiz-header"><div class="quiz-title">Module 2 Quiz</div><div class="quiz-counter">Question 1 of 3</div></div>
+              <div class="quiz-q">What is neuroplasticity and why is it relevant to exercise in Parkinson's?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',0)"><span class="quiz-opt-letter">A</span>The brain's ability to produce more dopamine</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',0)"><span class="quiz-opt-letter">B</span>The effect of medication on movement quality</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',0)"><span class="quiz-opt-letter">C</span>The brain's ability to form new neural connections and adapt — helping develop new ways to control movement</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',0)"><span class="quiz-opt-letter">D</span>The flexibility of muscles during stretching</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Neuroplasticity is the brain's ability to form new neural connections — exercise can stimulate this, helping the brain develop alternative pathways for movement where dopamine pathways are disrupted.</div>
+              <div class="quiz-feedback wrong-fb">✗ Neuroplasticity is the brain's ability to form new neural connections and adapt. In Parkinson's, exercise may help the brain develop new ways to control movement through this mechanism.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m2',0)" id="check-m2-0">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m2',0)" id="next-m2-0" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="1" data-correct="1" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 2 Quiz</div><div class="quiz-counter">Question 2 of 3</div></div>
+              <div class="quiz-q">A client with Parkinson's wants to reduce their falls risk and improve confidence when moving. Which exercise category should be a primary focus?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',1)"><span class="quiz-opt-letter">A</span>Aerobic exercise only</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',1)"><span class="quiz-opt-letter">B</span>Balance and stability training</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',1)"><span class="quiz-opt-letter">C</span>Flexibility only</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',1)"><span class="quiz-opt-letter">D</span>High-intensity interval training</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Balance and stability training directly addresses postural instability — a key cause of falls in Parkinson's. It improves body awareness, reaction time, and movement confidence.</div>
+              <div class="quiz-feedback wrong-fb">✗ Balance and stability training is the primary focus for reducing falls risk. It addresses postural instability directly and improves the client's confidence in movement.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m2',1)" id="check-m2-1">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m2',1)" id="next-m2-1" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="2" data-correct="3" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 2 Quiz</div><div class="quiz-counter">Question 3 of 3</div></div>
+              <div class="quiz-q">Which statement about exercise intensity in Parkinson's is most accurate?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',3)"><span class="quiz-opt-letter">A</span>All exercise should be performed at very low intensity to avoid risk</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',3)"><span class="quiz-opt-letter">B</span>Intensity is not relevant in Parkinson's exercise</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',3)"><span class="quiz-opt-letter">C</span>Maximum intensity should always be the goal</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m2',3)"><span class="quiz-opt-letter">D</span>Appropriately challenging, progressive exercise may provide the greatest neurological benefits</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Research suggests that exercise should be appropriately challenging and progressive. It should not be so easy as to provide no stimulus, but must always be safe and adapted to the individual.</div>
+              <div class="quiz-feedback wrong-fb">✗ Research indicates that appropriately challenging, progressive exercise provides the greatest benefits — including neurological ones. Exercise should not be too easy, but must always be safe and individually adapted.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m2',2)" id="check-m2-2">Check Answer</button><button class="quiz-btn next" onclick="finishQuiz('quiz-m2')" id="next-m2-2" style="display:none">See Results</button></div>
+            </div>
+            <div class="quiz-score" id="score-m2">
+              <div class="quiz-score-num" id="score-num-m2"></div>
+              <div class="quiz-score-label">Questions Correct</div>
+              <div class="quiz-score-msg" id="score-msg-m2"></div>
+              <button class="quiz-btn" onclick="scrollToModule('m3')">Continue to Module 3 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="module-nav-footer">
+      <button class="nav-btn secondary" onclick="scrollToModule('m1')">← Module 1</button>
+      <button class="nav-btn" onclick="scrollToModule('m3')">Module 3: Safety & Risk →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 3 -->
+<div class="content-section" id="m3">
+  <div class="section-eyebrow">Module 3</div>
+  <div class="module-wrapper">
+    <div class="module-header-strip" style="background:#1c1008;">
+      <div class="module-num-large">03</div>
+      <div class="module-header-text">
+        <div class="module-badge" style="background:rgba(194,74,53,0.2);color:#c24a35;">Safety Critical</div>
+        <div class="module-title-large">Safety & Risk Management</div>
+        <div class="module-desc-header">Essential protocols for working safely with clients living with Parkinson's</div>
+      </div>
+    </div>
+    <div class="module-body-content">
+
+      <div class="objectives">
+        <h4>🎯 Learning Objectives</h4>
+        <ul class="obj-list">
+          <li class="obj-item"><span class="obj-check">✓</span>Identify common safety risks associated with Parkinson's disease</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Understand the causes and management of falls risk</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Recognise and manage freezing of gait episodes</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Adapt exercise environments to improve safety</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Manage fatigue, orthostatic hypotension, and medication fluctuations</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Know when to refer clients to healthcare professionals</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">Falls Risk Factors</h3>
+      <div class="risk-grid">
+        <div class="risk-card high"><div class="risk-indicator">High Risk</div><div class="risk-name">Postural Instability</div><div class="risk-desc">Reduced ability to maintain upright posture and recover from loss of balance</div></div>
+        <div class="risk-card high"><div class="risk-indicator">High Risk</div><div class="risk-name">Freezing of Gait</div><div class="risk-desc">Temporary inability to move feet forward — particularly during turns and doorways</div></div>
+        <div class="risk-card med"><div class="risk-indicator">Moderate Risk</div><div class="risk-name">Muscle Weakness</div><div class="risk-desc">Reduced lower body strength makes recovery from balance loss harder</div></div>
+        <div class="risk-card med"><div class="risk-indicator">Moderate Risk</div><div class="risk-name">Reduced Reaction Time</div><div class="risk-desc">Slower response to sudden changes in position or direction</div></div>
+        <div class="risk-card med"><div class="risk-indicator">Moderate Risk</div><div class="risk-name">Orthostatic Hypotension</div><div class="risk-desc">Blood pressure drop on standing — can cause dizziness and increase fall risk</div></div>
+        <div class="risk-card med"><div class="risk-indicator">Moderate Risk</div><div class="risk-name">Fatigue</div><div class="risk-desc">Reduced concentration and physical capacity increases error and accident risk</div></div>
+      </div>
+
+      <div class="callout coral">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-text"><strong>Orthostatic Hypotension:</strong> Some people with Parkinson's experience a significant drop in blood pressure when moving from sitting or lying to standing. Allow adequate time to stand slowly, monitor for dizziness, and avoid rapid position changes. This is particularly important at the start of sessions.</div>
+      </div>
+
+      <h3 class="sub">Creating a Safe Exercise Environment</h3>
+      <div class="content-grid">
+        <div class="content-block">
+          <div class="block-label teal">🏠 Environment Checklist</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Clear exercise area free from obstacles, loose equipment, bags</li>
+            <li><span class="arr">→</span>No uneven flooring or trip hazards</li>
+            <li><span class="arr">→</span>Good lighting — improves visibility and spatial awareness</li>
+            <li><span class="arr">→</span>Stable support available (chairs, wall bars, railings)</li>
+            <li><span class="arr">→</span>Appropriate footwear with good grip</li>
+            <li><span class="arr">→</span>Adequate space for safe movement in all directions</li>
+          </ul>
+        </div>
+        <div class="content-block">
+          <div class="block-label coral">🚩 Red Flags — Consider Referral</div>
+          <ul class="tl">
+            <li><span class="arr coral">→</span>Frequent or unexplained falls</li>
+            <li><span class="arr coral">→</span>Sudden changes in mobility or symptoms</li>
+            <li><span class="arr coral">→</span>Persistent dizziness or orthostatic hypotension symptoms</li>
+            <li><span class="arr coral">→</span>Significant pain during exercise</li>
+            <li><span class="arr coral">→</span>New neurological symptoms</li>
+            <li><span class="arr coral">→</span>Severe balance difficulties requiring medical assessment</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub">Freezing of Gait: Recognition and Management</h3>
+      <p class="body">Freezing of gait is a common symptom where a person temporarily <strong class="hl">feels unable to move their feet forward</strong>, even though they intend to walk. Episodes often occur during turning, approaching doorways, or in crowded environments.</p>
+      <div class="cueing-grid">
+        <div class="cue-card">
+          <div class="cue-icon">👁️</div>
+          <div class="cue-type">Visual Cues</div>
+          <div class="cue-desc">Provide a visual target that helps the brain initiate movement</div>
+          <div class="cue-examples">
+            <div class="cue-ex">Step over a line on the floor</div>
+            <div class="cue-ex">Walk towards a visual target</div>
+            <div class="cue-ex">Step over a small object</div>
+          </div>
+        </div>
+        <div class="cue-card">
+          <div class="cue-icon">🎵</div>
+          <div class="cue-type">Auditory Cues</div>
+          <div class="cue-desc">Rhythm and sound help stimulate and regulate movement</div>
+          <div class="cue-examples">
+            <div class="cue-ex">Count steps out loud</div>
+            <div class="cue-ex">Walk to a musical beat</div>
+            <div class="cue-ex">Use rhythmic counting: "1-2-3 go"</div>
+          </div>
+        </div>
+        <div class="cue-card">
+          <div class="cue-icon">🔄</div>
+          <div class="cue-type">Movement Reset</div>
+          <div class="cue-desc">Strategies to help restart movement when frozen</div>
+          <div class="cue-examples">
+            <div class="cue-ex">Pause briefly, then shift weight</div>
+            <div class="cue-ex">Take a deliberate first step</div>
+            <div class="cue-ex">Stay calm — reduce anxiety</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub">Adapting Exercises for Safety</h3>
+      <div class="content-grid">
+        <div class="content-block">
+          <div class="block-label slate">Exercise Adaptations</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Reduce movement speed to improve control</li>
+            <li><span class="arr">→</span>Decrease range of motion if needed</li>
+            <li><span class="arr">→</span>Provide additional physical support</li>
+            <li><span class="arr">→</span>Perform exercises in seated position</li>
+            <li><span class="arr">→</span>Simplify complex multi-step movements</li>
+          </ul>
+        </div>
+        <div class="content-block">
+          <div class="block-label coral">Warning Signs During Exercise</div>
+          <ul class="tl">
+            <li><span class="arr coral">→</span>Visible loss of balance</li>
+            <li><span class="arr coral">→</span>Excessive fatigue or breathlessness</li>
+            <li><span class="arr coral">→</span>Dizziness (especially post position change)</li>
+            <li><span class="arr coral">→</span>Difficulty following instructions</li>
+            <li><span class="arr coral">→</span>Pain or significant discomfort</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-eyebrow" style="margin-top:8px;">Module Videos</div>
+
+      <div class="vid-block hero-vid">
+        <div class="vid-screen">
+          <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+          <div class="vid-duration">~6 min</div>
+          <div class="vid-inner">
+            <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+            <div class="vid-label">Managing Freezing of Gait</div>
+            <div class="vid-sub">Live demonstration · Visual, auditory and movement reset cues</div>
+          </div>
+        </div>
+        <div class="vid-footer">
+          <div class="vid-footer-left">
+            <div class="vid-avatar">🧊</div>
+            <div><div class="vid-meta-title">Module 3.1 — Freezing Episodes & Cueing</div><div class="vid-meta-sub">Recognition · Response · Strategies</div></div>
+          </div>
+          <div class="vid-fitterstock">Fitterstock</div>
+        </div>
+      </div>
+
+      <div class="vid-grid">
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~4 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Safe Environment Setup</div>
+              <div class="vid-sub">What to check before every session</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">🏠</div>
+              <div><div class="vid-meta-title">Module 3.2 — Environment Safety</div><div class="vid-meta-sub">Space · Lighting · Support</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~5 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Spotting & Exercise Adaptations</div>
+              <div class="vid-sub">Safe support techniques for different ability levels</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">🤲</div>
+              <div><div class="vid-meta-title">Module 3.3 — Safe Spotting</div><div class="vid-meta-sub">Balance support · Adaptations</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaways">
+        <h4>📌 Key Takeaways</h4>
+        <div class="takeaways-grid">
+          <div class="takeaway-item">Falls risk increases due to postural instability, freezing, weakness, and slower reaction times</div>
+          <div class="takeaway-item">Create a clear, well-lit, obstacle-free training environment every session</div>
+          <div class="takeaway-item">Freezing of gait can be managed using visual, auditory, and movement reset strategies</div>
+          <div class="takeaway-item">Orthostatic hypotension requires careful management of position changes</div>
+          <div class="takeaway-item">Fatigue and medication fluctuations require flexible intensity adjustments</div>
+          <div class="takeaway-item">Know the red flags that require referral to a healthcare professional</div>
+        </div>
+      </div>
+
+      <!-- QUIZ M3 -->
+      <div style="margin-top:32px;">
+        <div class="section-eyebrow">Knowledge Check</div>
+        <div class="quiz-wrapper" id="quiz-m3">
+          <div class="quiz-questions-wrapper">
+            <div class="quiz-q-block active" data-q="0" data-correct="2">
+              <div class="quiz-header"><div class="quiz-title">Module 3 Quiz</div><div class="quiz-counter">Question 1 of 3</div></div>
+              <div class="quiz-q">A client with Parkinson's suddenly freezes mid-walk. What is the most appropriate immediate response?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',0)"><span class="quiz-opt-letter">A</span>Hold the client firmly and physically move their feet</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',0)"><span class="quiz-opt-letter">B</span>Tell them to concentrate harder and push through</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',0)"><span class="quiz-opt-letter">C</span>Stay calm, ask them to pause and shift weight, use a visual or auditory cue to restart movement</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',0)"><span class="quiz-opt-letter">D</span>End the session immediately</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Remaining calm and supportive is essential. Freezing episodes often pass with simple cues — weight shift, visual target, or rhythmic counting. Forcing movement or creating anxiety makes episodes worse.</div>
+              <div class="quiz-feedback wrong-fb">✗ The correct approach is to stay calm, ask the person to pause and shift their weight, and use a visual or auditory cue to restart movement. Physical force should be avoided and maintaining calm is essential.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m3',0)" id="check-m3-0">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m3',0)" id="next-m3-0" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="1" data-correct="0" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 3 Quiz</div><div class="quiz-counter">Question 2 of 3</div></div>
+              <div class="quiz-q">What is orthostatic hypotension and why does it matter in Parkinson's exercise?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',1)"><span class="quiz-opt-letter">A</span>A drop in blood pressure when moving from sitting or lying to standing — increases falls risk, especially at session start</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',1)"><span class="quiz-opt-letter">B</span>An increase in blood pressure during vigorous exercise</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',1)"><span class="quiz-opt-letter">C</span>The tendency for muscles to stiffen in cold environments</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',1)"><span class="quiz-opt-letter">D</span>A form of exercise-induced anxiety</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Orthostatic hypotension is a drop in blood pressure on standing, which can cause dizziness or fainting. It's especially important at the start of sessions and after any lying or seated exercises.</div>
+              <div class="quiz-feedback wrong-fb">✗ Orthostatic hypotension is a drop in blood pressure when moving from sitting or lying to standing. It can cause dizziness and increases falls risk — particularly relevant at session start and after seated exercises.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m3',1)" id="check-m3-1">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m3',1)" id="next-m3-1" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="2" data-correct="3" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 3 Quiz</div><div class="quiz-counter">Question 3 of 3</div></div>
+              <div class="quiz-q">Which of the following would be a red flag requiring referral to a healthcare professional?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',3)"><span class="quiz-opt-letter">A</span>A client who experiences occasional mild fatigue during exercise</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',3)"><span class="quiz-opt-letter">B</span>A client who sometimes needs to hold a rail during balance exercises</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',3)"><span class="quiz-opt-letter">C</span>A client who takes a medication for Parkinson's</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m3',3)"><span class="quiz-opt-letter">D</span>A client reporting sudden changes in mobility and frequent unexplained falls</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Sudden changes in mobility and frequent unexplained falls require medical assessment. Exercise professionals are not diagnosticians, but they play an important role in recognising when additional clinical input is needed.</div>
+              <div class="quiz-feedback wrong-fb">✗ Sudden changes in mobility combined with frequent unexplained falls are red flags for medical referral. The other options describe normal aspects of working with Parkinson's clients that don't require immediate referral.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m3',2)" id="check-m3-2">Check Answer</button><button class="quiz-btn next" onclick="finishQuiz('quiz-m3')" id="next-m3-2" style="display:none">See Results</button></div>
+            </div>
+            <div class="quiz-score" id="score-m3">
+              <div class="quiz-score-num" id="score-num-m3"></div>
+              <div class="quiz-score-label">Questions Correct</div>
+              <div class="quiz-score-msg" id="score-msg-m3"></div>
+              <button class="quiz-btn" onclick="scrollToModule('m4')">Continue to Module 4 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="module-nav-footer">
+      <button class="nav-btn secondary" onclick="scrollToModule('m2')">← Module 2</button>
+      <button class="nav-btn" onclick="scrollToModule('m4')">Module 4: Exercise Programming →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 4 -->
+<div class="content-section" id="m4">
+  <div class="section-eyebrow">Module 4</div>
+  <div class="module-wrapper">
+    <div class="module-header-strip" style="background:#1a1500;">
+      <div class="module-num-large">04</div>
+      <div class="module-header-text">
+        <div class="module-badge" style="background:rgba(184,128,58,0.2);color:#e8b45a;">Core Practical</div>
+        <div class="module-title-large">Exercise Programming for Parkinson's</div>
+        <div class="module-desc-header">Designing safe, effective and individualised exercise programmes</div>
+      </div>
+    </div>
+    <div class="module-body-content">
+
+      <div class="objectives">
+        <h4>🎯 Learning Objectives</h4>
+        <ul class="obj-list">
+          <li class="obj-item"><span class="obj-check">✓</span>Understand the principles of exercise programming for Parkinson's</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Design balanced programmes addressing key physical needs</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Structure safe and effective training sessions</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Progress exercises appropriately over time</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Adapt exercises for different ability levels</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">Four Programming Principles</h3>
+      <div class="content-grid">
+        <div class="content-block teal"><div class="block-label teal">1. Individualisation</div><p style="font-size:14px;color:var(--slate);">Tailor every programme to the individual's mobility level, balance ability, strength, fitness, and personal goals. No two Parkinson's exercise programmes should be identical.</p></div>
+        <div class="content-block teal"><div class="block-label teal">2. Functional Movement Focus</div><p style="font-size:14px;color:var(--slate);">Exercises should support everyday activities — standing from a chair, stepping, reaching, maintaining posture. Real-world transfer is the goal.</p></div>
+        <div class="content-block teal"><div class="block-label teal">3. Movement Amplitude</div><p style="font-size:14px;color:var(--slate);">Parkinson's causes movements to become smaller. Programmes should actively encourage larger, more deliberate movements — this concept is called movement amplitude training.</p></div>
+        <div class="content-block teal"><div class="block-label teal">4. Progressive Overload</div><p style="font-size:14px;color:var(--slate);">Training should progress gradually — increasing reps, resistance, balance challenge, or movement complexity. Always prioritise movement quality and safety first.</p></div>
+      </div>
+
+      <h3 class="sub">Session Structure</h3>
+      <div class="session-timeline">
+        <div class="session-step">
+          <div class="session-step-aside"><div class="session-dot"></div><div class="session-line"></div></div>
+          <div class="session-content"><div class="session-time">5–10 min</div><div class="session-title">Warm-Up</div><div class="session-desc">Gentle marching, arm swings, mobility exercises. Allows trainer to observe movement quality and energy levels for that session.</div></div>
+        </div>
+        <div class="session-step">
+          <div class="session-step-aside"><div class="session-dot"></div><div class="session-line"></div></div>
+          <div class="session-content"><div class="session-time">15–20 min</div><div class="session-title">Strength Training</div><div class="session-desc">Functional strength exercises for major muscle groups. Sit-to-stand, squats, step-ups, resistance band work. Focus on controlled repetitions.</div></div>
+        </div>
+        <div class="session-step">
+          <div class="session-step-aside"><div class="session-dot"></div><div class="session-line"></div></div>
+          <div class="session-content"><div class="session-time">10–15 min</div><div class="session-title">Balance & Coordination</div><div class="session-desc">Stepping drills, directional weight shifts, controlled balance holds, coordination challenges. Support available throughout.</div></div>
+        </div>
+        <div class="session-step">
+          <div class="session-step-aside"><div class="session-dot"></div><div class="session-line"></div></div>
+          <div class="session-content"><div class="session-time">5–10 min</div><div class="session-title">Functional Movement Practice</div><div class="session-desc">Walking patterns, turning practice, stepping over obstacles. Translating exercise improvements into real-world mobility.</div></div>
+        </div>
+        <div class="session-step">
+          <div class="session-step-aside"><div class="session-dot"></div></div>
+          <div class="session-content"><div class="session-time">5 min</div><div class="session-title">Cool Down</div><div class="session-desc">Gentle stretching, breathing exercises, relaxation movements. Gradually return the body to rest.</div></div>
+        </div>
+      </div>
+
+      <h3 class="sub">Exercise Library</h3>
+      <table class="ex-table">
+        <thead><tr><th>Exercise</th><th>Muscle Focus</th><th>Primary Goal</th><th>Category</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sit-to-Stand</strong></td><td>Quads, glutes, core</td><td>Functional independence, daily activity</td><td><span class="ex-tag strength">Strength</span></td></tr>
+          <tr><td><strong>Supported Squat</strong></td><td>Quads, glutes, hip stabilisers</td><td>Lower body strength and posture</td><td><span class="ex-tag strength">Strength</span></td></tr>
+          <tr><td><strong>Step-Ups</strong></td><td>Quads, glutes</td><td>Stair climbing, functional strength</td><td><span class="ex-tag strength">Strength</span></td></tr>
+          <tr><td><strong>Resistance Band Rows</strong></td><td>Back, postural muscles</td><td>Upright posture, upper back strength</td><td><span class="ex-tag strength">Strength</span></td></tr>
+          <tr><td><strong>Weight Shifting</strong></td><td>Hip stabilisers, ankle</td><td>Balance, body awareness</td><td><span class="ex-tag balance">Balance</span></td></tr>
+          <tr><td><strong>Stepping Drills</strong></td><td>Whole lower body</td><td>Gait training, coordination</td><td><span class="ex-tag balance">Balance</span></td></tr>
+          <tr><td><strong>Thoracic Extension</strong></td><td>Spine, chest</td><td>Reduce stooped posture</td><td><span class="ex-tag mobility">Mobility</span></td></tr>
+          <tr><td><strong>Hip Mobility Drills</strong></td><td>Hip flexors, glutes</td><td>Stride length, movement quality</td><td><span class="ex-tag mobility">Mobility</span></td></tr>
+          <tr><td><strong>Exaggerated Stepping</strong></td><td>Lower body, coordination</td><td>Movement amplitude, gait pattern</td><td><span class="ex-tag gait">Gait</span></td></tr>
+          <tr><td><strong>Large Arm Swings</strong></td><td>Shoulders, coordination</td><td>Counteract reduced arm swing</td><td><span class="ex-tag gait">Gait</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-eyebrow" style="margin-top:8px;">Module Videos — Primary Filming Module</div>
+
+      <div class="vid-block hero-vid">
+        <div class="vid-screen">
+          <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+          <div class="vid-duration">~8 min</div>
+          <div class="vid-inner">
+            <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+            <div class="vid-label">Sit-to-Stand & Lower Body Strength</div>
+            <div class="vid-sub">Technique · Cueing · Progressions · Adaptations</div>
+          </div>
+        </div>
+        <div class="vid-footer">
+          <div class="vid-footer-left">
+            <div class="vid-avatar">🏋️</div>
+            <div><div class="vid-meta-title">Module 4.1 — Strength Exercises</div><div class="vid-meta-sub">Sit-to-stand · Squat · Step-ups · Resistance bands</div></div>
+          </div>
+          <div class="vid-fitterstock">Fitterstock</div>
+        </div>
+      </div>
+
+      <div class="vid-grid">
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~7 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Balance & Stepping Drills</div>
+              <div class="vid-sub">Multi-directional · Weight shifts · Progressions</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">⚖️</div>
+              <div><div class="vid-meta-title">Module 4.2 — Balance Training</div><div class="vid-meta-sub">Stepping · Weight shifting · Control</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~6 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Mobility: Spine, Hip & Shoulder</div>
+              <div class="vid-sub">Thoracic extension · Hip drills · Rotations</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">🌀</div>
+              <div><div class="vid-meta-title">Module 4.3 — Mobility Work</div><div class="vid-meta-sub">Reducing rigidity · Posture · Range of motion</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~6 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Gait Training & Big Steps</div>
+              <div class="vid-sub">Exaggerated stepping · Arm swing · Marching</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">🚶</div>
+              <div><div class="vid-meta-title">Module 4.4 — Gait & Amplitude</div><div class="vid-meta-sub">Movement amplitude training in practice</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~10 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Full Sample Session Walkthrough</div>
+              <div class="vid-sub">Warm-up through cool down · Real client</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">📋</div>
+              <div><div class="vid-meta-title">Module 4.5 — Complete Session</div><div class="vid-meta-sub">All five phases · Trainer commentary</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaways">
+        <h4>📌 Key Takeaways</h4>
+        <div class="takeaways-grid">
+          <div class="takeaway-item">Programmes should focus on strength, balance, mobility, and walking ability</div>
+          <div class="takeaway-item">Functional movements that support everyday activities are particularly valuable</div>
+          <div class="takeaway-item">Training should encourage large, confident movements — movement amplitude training</div>
+          <div class="takeaway-item">Sessions should follow a structured warm-up → strength → balance → functional → cool down format</div>
+          <div class="takeaway-item">Progress gradually and always adapt to the individual's ability and goals</div>
+          <div class="takeaway-item">Consistency over time is more important than any single session</div>
+        </div>
+      </div>
+
+      <!-- QUIZ M4 -->
+      <div style="margin-top:32px;">
+        <div class="section-eyebrow">Knowledge Check</div>
+        <div class="quiz-wrapper" id="quiz-m4">
+          <div class="quiz-questions-wrapper">
+            <div class="quiz-q-block active" data-q="0" data-correct="1">
+              <div class="quiz-header"><div class="quiz-title">Module 4 Quiz</div><div class="quiz-counter">Question 1 of 3</div></div>
+              <div class="quiz-q">What is "movement amplitude training" and why is it particularly relevant in Parkinson's exercise programming?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',0)"><span class="quiz-opt-letter">A</span>Training at maximum speed to improve reaction time</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',0)"><span class="quiz-opt-letter">B</span>Practicing deliberately large, exaggerated movements to counteract the tendency toward smaller motions in Parkinson's</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',0)"><span class="quiz-opt-letter">C</span>A type of stretching programme focused on flexibility</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',0)"><span class="quiz-opt-letter">D</span>Strength training using heavy resistance</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Movement amplitude training involves practising deliberately large, exaggerated movements to counteract bradykinesia. Examples include big steps, large arm swings, and exaggerated reaching movements.</div>
+              <div class="quiz-feedback wrong-fb">✗ Movement amplitude training involves practising deliberately large, exaggerated movements. In Parkinson's, movements tend to become smaller — this approach directly counteracts that by reinforcing bigger movement patterns.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m4',0)" id="check-m4-0">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m4',0)" id="next-m4-0" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="1" data-correct="2" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 4 Quiz</div><div class="quiz-counter">Question 2 of 3</div></div>
+              <div class="quiz-q">What is the correct order for the main components of a well-structured Parkinson's exercise session?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',2)"><span class="quiz-opt-letter">A</span>Balance → Strength → Warm-up → Cool down → Functional</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',2)"><span class="quiz-opt-letter">B</span>Strength → Warm-up → Balance → Functional → Cool down</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',2)"><span class="quiz-opt-letter">C</span>Warm-up → Strength → Balance & coordination → Functional movement → Cool down</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',2)"><span class="quiz-opt-letter">D</span>Functional movement → Strength → Balance → Warm-up → Cool down</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. The session structure flows logically: warm-up prepares the body, strength builds capacity, balance challenges control, functional work transfers skills to daily life, and the cool down aids recovery.</div>
+              <div class="quiz-feedback wrong-fb">✗ The correct order is: Warm-up → Strength → Balance & coordination → Functional movement → Cool down. This structure progressively challenges the client and ensures the body is prepared at each stage.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m4',1)" id="check-m4-1">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m4',1)" id="next-m4-1" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="2" data-correct="0" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 4 Quiz</div><div class="quiz-counter">Question 3 of 3</div></div>
+              <div class="quiz-q">Why is sit-to-stand considered one of the most valuable exercises in Parkinson's programming?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',0)"><span class="quiz-opt-letter">A</span>It directly mimics a functional everyday movement, improving independence, lower body strength, and posture simultaneously</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',0)"><span class="quiz-opt-letter">B</span>It is the safest possible exercise for people with Parkinson's</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',0)"><span class="quiz-opt-letter">C</span>It specifically targets tremor reduction</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m4',0)"><span class="quiz-opt-letter">D</span>It requires no equipment and therefore fits any programme</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Sit-to-stand is a functional movement that directly mirrors everyday activity. Improving it builds leg strength, postural control, and independence — with immediate real-world benefit for the client.</div>
+              <div class="quiz-feedback wrong-fb">✗ While no equipment is needed, the primary value of sit-to-stand is functional — it directly mimics an everyday movement, building strength, postural control, and independence in one exercise.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m4',2)" id="check-m4-2">Check Answer</button><button class="quiz-btn next" onclick="finishQuiz('quiz-m4')" id="next-m4-2" style="display:none">See Results</button></div>
+            </div>
+            <div class="quiz-score" id="score-m4">
+              <div class="quiz-score-num" id="score-num-m4"></div>
+              <div class="quiz-score-label">Questions Correct</div>
+              <div class="quiz-score-msg" id="score-msg-m4"></div>
+              <button class="quiz-btn" onclick="scrollToModule('m5')">Continue to Module 5 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="module-nav-footer">
+      <button class="nav-btn secondary" onclick="scrollToModule('m3')">← Module 3</button>
+      <button class="nav-btn" onclick="scrollToModule('m5')">Module 5: Coaching & Cueing →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 5 -->
+<div class="content-section" id="m5">
+  <div class="section-eyebrow">Module 5</div>
+  <div class="module-wrapper">
+    <div class="module-header-strip" style="background:#110d1e;">
+      <div class="module-num-large">05</div>
+      <div class="module-header-text">
+        <div class="module-badge" style="background:rgba(139,127,212,0.2);color:#9b8fe8;">Communication</div>
+        <div class="module-title-large">Coaching & Cueing Techniques</div>
+        <div class="module-desc-header">How the way you communicate instructions directly influences movement quality</div>
+      </div>
+    </div>
+    <div class="module-body-content">
+
+      <div class="objectives">
+        <h4>🎯 Learning Objectives</h4>
+        <ul class="obj-list">
+          <li class="obj-item"><span class="obj-check">✓</span>Understand why coaching style significantly impacts Parkinson's movement</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Use verbal, visual, and auditory cues to improve movement</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Encourage larger and more confident movement patterns</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Deliver clear, supportive instructions for different cognitive abilities</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Help clients overcome movement difficulties including freezing</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">Why Coaching Matters in Parkinson's</h3>
+      <p class="body">Parkinson's affects the brain systems responsible for <strong class="hl">initiating and controlling movement</strong>. Because of this, the brain may benefit from external cues and structured guidance to support movement. This means the way a trainer communicates can have a <strong class="hl">direct and significant impact on movement quality</strong> — not just motivation.</p>
+
+      <div class="callout">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>Key principle:</strong> Simple, clear, action-focused instructions work better than complex multi-step directions. Instead of "Take a step forward, rotate your body and shift your weight onto the front foot" — try "Step forward. Now turn."</div>
+      </div>
+
+      <h3 class="sub">The Three Cueing Strategies</h3>
+      <div class="cueing-grid">
+        <div class="cue-card">
+          <div class="cue-icon">🗣️</div>
+          <div class="cue-type">Verbal Cueing</div>
+          <div class="cue-desc">Short, direct, action-focused spoken instructions. Include positive reinforcement to build confidence.</div>
+          <div class="cue-examples">
+            <div class="cue-ex">"Take big steps"</div>
+            <div class="cue-ex">"Lift your knee"</div>
+            <div class="cue-ex">"Stand tall"</div>
+            <div class="cue-ex">"Swing your arms"</div>
+            <div class="cue-ex">"Great step length!"</div>
+          </div>
+        </div>
+        <div class="cue-card">
+          <div class="cue-icon">👁️</div>
+          <div class="cue-type">Visual Cueing</div>
+          <div class="cue-desc">Visual targets that give the brain a clear movement goal. Particularly helpful for initiating movement.</div>
+          <div class="cue-examples">
+            <div class="cue-ex">Step over floor lines</div>
+            <div class="cue-ex">Walk towards targets</div>
+            <div class="cue-ex">Step over small obstacles</div>
+            <div class="cue-ex">Floor markers for spacing</div>
+          </div>
+        </div>
+        <div class="cue-card">
+          <div class="cue-icon">🎶</div>
+          <div class="cue-type">Auditory Cueing</div>
+          <div class="cue-desc">Rhythm and sound to regulate movement speed and coordination. Many people with Parkinson's respond particularly well to this.</div>
+          <div class="cue-examples">
+            <div class="cue-ex">Count steps aloud</div>
+            <div class="cue-ex">Walk to music</div>
+            <div class="cue-ex">Metronome beat</div>
+            <div class="cue-ex">"1-2-3 go" rhythm</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub">Effective Feedback Techniques</h3>
+      <div class="content-grid">
+        <div class="content-block teal">
+          <div class="block-label teal">Knowledge of Results</div>
+          <p style="font-size:14px;color:var(--slate);margin-bottom:10px;">Feedback about the outcome of the movement.</p>
+          <div style="background:#fff;border-radius:8px;padding:12px;font-size:13px;font-style:italic;color:var(--ink);">"You stepped further that time" <br>"Your posture was straighter in that set"</div>
+        </div>
+        <div class="content-block">
+          <div class="block-label slate">Knowledge of Performance</div>
+          <p style="font-size:14px;color:var(--slate);margin-bottom:10px;">Feedback about how the movement was performed.</p>
+          <div style="background:#fff;border-radius:8px;padding:12px;font-size:13px;font-style:italic;color:var(--ink);">"Try lifting your chest higher when you stand" <br>"Push through your heels as you rise"</div>
+        </div>
+      </div>
+
+      <div class="section-eyebrow" style="margin-top:8px;">Module Videos</div>
+
+      <div class="vid-block hero-vid">
+        <div class="vid-screen">
+          <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+          <div class="vid-duration">~7 min</div>
+          <div class="vid-inner">
+            <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+            <div class="vid-label">Coaching Techniques in a Real Session</div>
+            <div class="vid-sub">Verbal, visual and auditory cueing shown in practice</div>
+          </div>
+        </div>
+        <div class="vid-footer">
+          <div class="vid-footer-left">
+            <div class="vid-avatar">🗣️</div>
+            <div><div class="vid-meta-title">Module 5.1 — Live Coaching Demo</div><div class="vid-meta-sub">All three cueing types · Trainer with Parkinson's client</div></div>
+          </div>
+          <div class="vid-fitterstock">Fitterstock</div>
+        </div>
+      </div>
+
+      <div class="vid-grid">
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~4 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Encouraging Bigger Movements</div>
+              <div class="vid-sub">Amplitude cues · Before & after comparison</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">📐</div>
+              <div><div class="vid-meta-title">Module 5.2 — Amplitude Cueing</div><div class="vid-meta-sub">Big steps · Arm swings · Reach</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~3 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Coaching Through a Freeze</div>
+              <div class="vid-sub">Calm response · Cue sequence · Restart</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">❄️</div>
+              <div><div class="vid-meta-title">Module 5.3 — Freezing Response</div><div class="vid-meta-sub">Real scenario · Step-by-step</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaways">
+        <h4>📌 Key Takeaways</h4>
+        <div class="takeaways-grid">
+          <div class="takeaway-item">Coaching style directly influences movement quality in Parkinson's — not just motivation</div>
+          <div class="takeaway-item">Clear, simple, action-focused instructions work better than complex multi-step guidance</div>
+          <div class="takeaway-item">Encourage larger movements to counteract reduced movement amplitude</div>
+          <div class="takeaway-item">Verbal, visual, and auditory cues all support movement initiation and coordination</div>
+          <div class="takeaway-item">Positive feedback and encouragement build confidence and long-term motivation</div>
+          <div class="takeaway-item">Adapt communication for cognitive changes — simpler, repeated, with more processing time</div>
+        </div>
+      </div>
+
+      <!-- QUIZ M5 -->
+      <div style="margin-top:32px;">
+        <div class="section-eyebrow">Knowledge Check</div>
+        <div class="quiz-wrapper" id="quiz-m5">
+          <div class="quiz-questions-wrapper">
+            <div class="quiz-q-block active" data-q="0" data-correct="2">
+              <div class="quiz-header"><div class="quiz-title">Module 5 Quiz</div><div class="quiz-counter">Question 1 of 3</div></div>
+              <div class="quiz-q">A client is having difficulty walking across the room. Which cueing strategy is most likely to help them initiate movement?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',0)"><span class="quiz-opt-letter">A</span>Giving them a detailed explanation of how to move their legs</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',0)"><span class="quiz-opt-letter">B</span>Asking them to rest and try again later</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',0)"><span class="quiz-opt-letter">C</span>Placing a line on the floor for them to step over, or counting aloud to create a rhythm</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',0)"><span class="quiz-opt-letter">D</span>Holding their arm and walking them across</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Visual cues (floor line to step over) and auditory cues (rhythmic counting) are effective strategies for helping people with Parkinson's initiate movement — they provide an external trigger that bypasses the internal movement initiation difficulties.</div>
+              <div class="quiz-feedback wrong-fb">✗ Visual and auditory cues are the best tools here. A floor line to step over gives a clear visual target, while counting aloud provides rhythmic structure — both help bypass movement initiation difficulties.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m5',0)" id="check-m5-0">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m5',0)" id="next-m5-0" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="1" data-correct="3" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 5 Quiz</div><div class="quiz-counter">Question 2 of 3</div></div>
+              <div class="quiz-q">Which of the following is an example of a verbal cue designed to address movement amplitude in Parkinson's?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',3)"><span class="quiz-opt-letter">A</span>"Be careful and move slowly"</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',3)"><span class="quiz-opt-letter">B</span>"Rest if you feel tired"</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',3)"><span class="quiz-opt-letter">C</span>"Try to be more coordinated"</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',3)"><span class="quiz-opt-letter">D</span>"Take BIG steps" or "Swing your arms as wide as you can"</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Cues like "Take BIG steps" or "Swing your arms wide" directly address movement amplitude — encouraging larger, more deliberate motions that counteract the tendency toward reduced movement size in Parkinson's.</div>
+              <div class="quiz-feedback wrong-fb">✗ "Take BIG steps" and "Swing your arms wide" are examples of amplitude cues — they directly encourage larger movements to counteract bradykinesia. The other options don't target movement size at all.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m5',1)" id="check-m5-1">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m5',1)" id="next-m5-1" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="2" data-correct="1" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 5 Quiz</div><div class="quiz-counter">Question 3 of 3</div></div>
+              <div class="quiz-q">What is the difference between "knowledge of results" and "knowledge of performance" feedback?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',1)"><span class="quiz-opt-letter">A</span>There is no practical difference between the two</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',1)"><span class="quiz-opt-letter">B</span>Knowledge of results focuses on the outcome ("You stepped further"), while knowledge of performance focuses on how the movement was done ("Lift your chest higher")</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',1)"><span class="quiz-opt-letter">C</span>Knowledge of results is only given after the full session, performance feedback during</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m5',1)"><span class="quiz-opt-letter">D</span>Performance feedback is always more motivating than results feedback</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Knowledge of results gives feedback on the outcome (e.g., "You stepped further that time"), while knowledge of performance gives feedback on the quality of execution (e.g., "Try lifting your chest higher"). Both are valuable in Parkinson's coaching.</div>
+              <div class="quiz-feedback wrong-fb">✗ Knowledge of results focuses on the outcome of the movement ("You stepped further"), while knowledge of performance focuses on how it was performed ("Try lifting your chest higher when you stand").</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m5',2)" id="check-m5-2">Check Answer</button><button class="quiz-btn next" onclick="finishQuiz('quiz-m5')" id="next-m5-2" style="display:none">See Results</button></div>
+            </div>
+            <div class="quiz-score" id="score-m5">
+              <div class="quiz-score-num" id="score-num-m5"></div>
+              <div class="quiz-score-label">Questions Correct</div>
+              <div class="quiz-score-msg" id="score-msg-m5"></div>
+              <button class="quiz-btn" onclick="scrollToModule('m6')">Continue to Module 6 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="module-nav-footer">
+      <button class="nav-btn secondary" onclick="scrollToModule('m4')">← Module 4</button>
+      <button class="nav-btn" onclick="scrollToModule('m6')">Module 6: Class Design →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 6 -->
+<div class="content-section" id="m6">
+  <div class="section-eyebrow">Module 6</div>
+  <div class="module-wrapper">
+    <div class="module-header-strip" style="background:#081520;">
+      <div class="module-num-large">06</div>
+      <div class="module-header-text">
+        <div class="module-badge" style="background:rgba(94,184,212,0.15);color:#5eb8d4;">Group & Class Design</div>
+        <div class="module-title-large">Designing Parkinson's Exercise Classes</div>
+        <div class="module-desc-header">Structuring safe, inclusive group programmes, online sessions, and home routines</div>
+      </div>
+    </div>
+    <div class="module-body-content">
+
+      <div class="objectives">
+        <h4>🎯 Learning Objectives</h4>
+        <ul class="obj-list">
+          <li class="obj-item"><span class="obj-check">✓</span>Structure safe and effective group exercise sessions</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Adapt exercises for different ability levels within a group</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Create supportive and inclusive training environments</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Design simple, safe home exercise programmes</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Support long-term exercise adherence</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">Benefits of Group Exercise</h3>
+      <div class="content-grid">
+        <div class="content-block teal">
+          <div class="block-label teal">For Participants</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Increased motivation through shared experience</li>
+            <li><span class="arr">→</span>Social connection and reduced isolation</li>
+            <li><span class="arr">→</span>Shared encouragement and peer support</li>
+            <li><span class="arr">→</span>Improved adherence to exercise programmes</li>
+            <li><span class="arr">→</span>Sense of community after diagnosis</li>
+          </ul>
+        </div>
+        <div class="content-block">
+          <div class="block-label slate">Class Design Considerations</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Class size: 5–10 participants for individual supervision</li>
+            <li><span class="arr">→</span>Always offer seated, supported, and standing variations</li>
+            <li><span class="arr">→</span>Consistent, predictable structure builds confidence</li>
+            <li><span class="arr">→</span>Never compare participants — everyone works at their own pace</li>
+            <li><span class="arr">→</span>Check-in at start to assess energy and symptoms</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub">Example Group Class Structure (60 minutes)</h3>
+      <div class="session-timeline">
+        <div class="session-step"><div class="session-step-aside"><div class="session-dot"></div><div class="session-line"></div></div><div class="session-content"><div class="session-time">10 min</div><div class="session-title">Warm-Up</div><div class="session-desc">Gentle marching, arm swings, spinal mobility, breathing. Assess how participants are moving today.</div></div></div>
+        <div class="session-step"><div class="session-step-aside"><div class="session-dot"></div><div class="session-line"></div></div><div class="session-content"><div class="session-time">15–20 min</div><div class="session-title">Strength Training</div><div class="session-desc">Sit-to-stand, supported squats, step-ups, resistance band exercises. Offer seated alternatives where needed.</div></div></div>
+        <div class="session-step"><div class="session-step-aside"><div class="session-dot"></div><div class="session-line"></div></div><div class="session-content"><div class="session-time">10–15 min</div><div class="session-title">Balance & Coordination</div><div class="session-desc">Stepping in multiple directions, weight shifting, controlled turns. Chairs available for support. Group exercises are engaging here.</div></div></div>
+        <div class="session-step"><div class="session-step-aside"><div class="session-dot"></div><div class="session-line"></div></div><div class="session-content"><div class="session-time">5–10 min</div><div class="session-title">Functional Movement</div><div class="session-desc">Walking patterns, turning practice, reaching. Translates session gains to real-world mobility.</div></div></div>
+        <div class="session-step"><div class="session-step-aside"><div class="session-dot"></div></div><div class="session-content"><div class="session-time">5–10 min</div><div class="session-title">Cool Down & Check-In</div><div class="session-desc">Gentle stretching, breathing, posture awareness. Check in with participants — this is a valuable moment for connection and feedback.</div></div></div>
+      </div>
+
+      <h3 class="sub">Designing Home Exercise Programmes</h3>
+      <p class="body">Many people with Parkinson's benefit from additional exercise between supervised sessions. Simple, safe home programmes can dramatically improve consistency and long-term outcomes.</p>
+      <div class="content-grid">
+        <div class="content-block">
+          <div class="block-label slate">Home Programme Principles</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Safe and easy to perform without supervision</li>
+            <li><span class="arr">→</span>Achievable without specialised equipment</li>
+            <li><span class="arr">→</span>Clearly explained with written or video instructions</li>
+            <li><span class="arr">→</span>Short enough to be completed consistently</li>
+          </ul>
+        </div>
+        <div class="content-block teal">
+          <div class="block-label teal">Suitable Home Exercises</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Daily walking routine (target set collaboratively)</li>
+            <li><span class="arr">→</span>Sit-to-stand practice — 5–10 reps, 2x daily</li>
+            <li><span class="arr">→</span>Gentle stretching — spine, shoulders, hips</li>
+            <li><span class="arr">→</span>Mobility exercises: thoracic, hip, ankle</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-eyebrow" style="margin-top:8px;">Module Videos</div>
+
+      <div class="vid-block hero-vid">
+        <div class="vid-screen">
+          <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+          <div class="vid-duration">~12 min</div>
+          <div class="vid-inner">
+            <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+            <div class="vid-label">A Full Parkinson's Group Class</div>
+            <div class="vid-sub">Complete session from warm-up to cool down · Real group</div>
+          </div>
+        </div>
+        <div class="vid-footer">
+          <div class="vid-footer-left">
+            <div class="vid-avatar">👥</div>
+            <div><div class="vid-meta-title">Module 6.1 — Group Class Demonstration</div><div class="vid-meta-sub">Structure · Adaptations · Inclusive coaching</div></div>
+          </div>
+          <div class="vid-fitterstock">Fitterstock</div>
+        </div>
+      </div>
+
+      <div class="vid-grid">
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~5 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Exercise Adaptations in a Group</div>
+              <div class="vid-sub">Seated · Standing · Supported · All in one class</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">🔄</div>
+              <div><div class="vid-meta-title">Module 6.2 — Ability Adaptations</div><div class="vid-meta-sub">Multiple levels · Same exercise</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+        <div class="vid-block">
+          <div class="vid-screen">
+            <div class="vid-tag coming"><span class="dot"></span>Coming Soon</div>
+            <div class="vid-duration">~5 min</div>
+            <div class="vid-inner">
+              <div class="vid-play-ring"><div class="vid-play-triangle"></div></div>
+              <div class="vid-label">Home Exercise Routine</div>
+              <div class="vid-sub">No equipment · Clear · Safely performed alone</div>
+            </div>
+          </div>
+          <div class="vid-footer">
+            <div class="vid-footer-left">
+              <div class="vid-avatar">🏡</div>
+              <div><div class="vid-meta-title">Module 6.3 — Home Programme</div><div class="vid-meta-sub">Walking · Sit-to-stand · Stretching</div></div>
+            </div>
+            <div class="vid-fitterstock">Fitterstock</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaways">
+        <h4>📌 Key Takeaways</h4>
+        <div class="takeaways-grid">
+          <div class="takeaway-item">Group exercise provides motivation, social connection, and better adherence</div>
+          <div class="takeaway-item">Classes should be structured, predictable, and always offer adaptations for different ability levels</div>
+          <div class="takeaway-item">Ideal class size is 5–10 for adequate individual supervision</div>
+          <div class="takeaway-item">Home programmes must be simple, equipment-free, and clearly explained</div>
+          <div class="takeaway-item">Creating a positive environment is as important as the exercise itself</div>
+          <div class="takeaway-item">Long-term adherence comes from enjoyable, achievable, and goal-oriented sessions</div>
+        </div>
+      </div>
+
+      <!-- QUIZ M6 -->
+      <div style="margin-top:32px;">
+        <div class="section-eyebrow">Knowledge Check</div>
+        <div class="quiz-wrapper" id="quiz-m6">
+          <div class="quiz-questions-wrapper">
+            <div class="quiz-q-block active" data-q="0" data-correct="1">
+              <div class="quiz-header"><div class="quiz-title">Module 6 Quiz</div><div class="quiz-counter">Question 1 of 2</div></div>
+              <div class="quiz-q">Why is a predictable, consistent class structure particularly important for people with Parkinson's?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m6',0)"><span class="quiz-opt-letter">A</span>It reduces the trainer's workload in planning sessions</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m6',0)"><span class="quiz-opt-letter">B</span>It helps participants feel more confident and reduces cognitive load — they know what to expect at each stage</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m6',0)"><span class="quiz-opt-letter">C</span>It means exercises never need to be adapted or changed</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m6',0)"><span class="quiz-opt-letter">D</span>It is required for CPD accreditation purposes</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Consistent routines reduce cognitive demands and allow participants to focus on movement quality rather than following unfamiliar instructions. This is especially important given that some people with Parkinson's experience cognitive changes.</div>
+              <div class="quiz-feedback wrong-fb">✗ Consistent structure reduces cognitive load and builds confidence — participants know what to expect and can focus on movement quality. This is particularly important for those experiencing cognitive changes.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m6',0)" id="check-m6-0">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m6',0)" id="next-m6-0" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="1" data-correct="2" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 6 Quiz</div><div class="quiz-counter">Question 2 of 2</div></div>
+              <div class="quiz-q">What is the most appropriate class size for a Parkinson's group exercise session?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m6',2)"><span class="quiz-opt-letter">A</span>20–30 participants</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m6',2)"><span class="quiz-opt-letter">B</span>15–20 participants</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m6',2)"><span class="quiz-opt-letter">C</span>5–10 participants</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m6',2)"><span class="quiz-opt-letter">D</span>Any size is appropriate</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. A class of 5–10 participants allows for adequate individual supervision, exercise adaptations, and the ability to respond quickly if a participant needs support or adjustments during the session.</div>
+              <div class="quiz-feedback wrong-fb">✗ 5–10 participants is the appropriate range. This allows for adequate supervision, the ability to adapt exercises individually, and to monitor each participant's safety throughout the session.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m6',1)" id="check-m6-1">Check Answer</button><button class="quiz-btn next" onclick="finishQuiz('quiz-m6')" id="next-m6-1" style="display:none">See Results</button></div>
+            </div>
+            <div class="quiz-score" id="score-m6">
+              <div class="quiz-score-num" id="score-num-m6"></div>
+              <div class="quiz-score-label">Questions Correct</div>
+              <div class="quiz-score-msg" id="score-msg-m6"></div>
+              <button class="quiz-btn" onclick="scrollToModule('m7')">Continue to Module 7 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="module-nav-footer">
+      <button class="nav-btn secondary" onclick="scrollToModule('m5')">← Module 5</button>
+      <button class="nav-btn" onclick="scrollToModule('m7')">Module 7: Case Studies →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 7 -->
+<div class="content-section" id="m7">
+  <div class="section-eyebrow">Module 7</div>
+  <div class="module-wrapper">
+    <div class="module-header-strip" style="background:#1a0e18;">
+      <div class="module-num-large">07</div>
+      <div class="module-header-text">
+        <div class="module-badge" style="background:rgba(196,122,170,0.2);color:#c47aaa;">Applied Learning</div>
+        <div class="module-title-large">Case Studies & Practical Programme Design</div>
+        <div class="module-desc-header">Applying everything you've learned to real client scenarios</div>
+      </div>
+    </div>
+    <div class="module-body-content">
+
+      <div class="objectives">
+        <h4>🎯 Learning Objectives</h4>
+        <ul class="obj-list">
+          <li class="obj-item"><span class="obj-check">✓</span>Analyse the exercise needs of clients with Parkinson's from a profile</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Design safe and appropriate exercise programmes</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Adapt exercises to different ability levels and symptom profiles</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Set realistic, meaningful goals with clients</li>
+          <li class="obj-item"><span class="obj-check">✓</span>Monitor progress and adjust programmes over time</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">Three Client Case Studies</h3>
+      <div class="case-grid">
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-name">Case Study 1</div>
+            <div class="case-profile">Newly Diagnosed,<br>Active Client</div>
+          </div>
+          <div class="case-body">
+            <div class="case-detail"><div class="case-detail-label">Age</div><div class="case-detail-val">60 years</div></div>
+            <div class="case-detail"><div class="case-detail-label">Diagnosis</div><div class="case-detail-val">1 year ago</div></div>
+            <div class="case-detail"><div class="case-detail-label">Activity</div><div class="case-detail-val">Previously active, enjoys walking</div></div>
+            <div class="case-detail"><div class="case-detail-label">Symptoms</div><div class="case-detail-val">Mild stiffness, slightly slower movement</div></div>
+            <div class="case-goals">
+              <div class="case-goals-title">Programme Approach</div>
+              <div class="case-goal">Brisk walking and aerobic exercise to maintain fitness</div>
+              <div class="case-goal">Strength training for legs and core</div>
+              <div class="case-goal">Mobility exercises for spine and hips</div>
+              <div class="case-goal">Coordination and stepping drills</div>
+              <div class="case-goal">Focus: maintaining movement quality and fitness levels</div>
+            </div>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-name">Case Study 2</div>
+            <div class="case-profile">Moderate Balance<br>Challenges</div>
+          </div>
+          <div class="case-body">
+            <div class="case-detail"><div class="case-detail-label">Age</div><div class="case-detail-val">68 years</div></div>
+            <div class="case-detail"><div class="case-detail-label">Diagnosis</div><div class="case-detail-val">6 years ago</div></div>
+            <div class="case-detail"><div class="case-detail-label">Activity</div><div class="case-detail-val">Reduced activity due to balance concerns</div></div>
+            <div class="case-detail"><div class="case-detail-label">Symptoms</div><div class="case-detail-val">Balance difficulties, occasional freezing of gait</div></div>
+            <div class="case-goals">
+              <div class="case-goals-title">Programme Approach</div>
+              <div class="case-goal">Supported balance exercises — graduated progression</div>
+              <div class="case-goal">Stepping drills in multiple directions</div>
+              <div class="case-goal">Lower body strength for fall recovery</div>
+              <div class="case-goal">Gait training with cueing strategies</div>
+              <div class="case-goal">Focus: reducing falls risk, rebuilding movement confidence</div>
+            </div>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-name">Case Study 3</div>
+            <div class="case-profile">Reduced Strength<br>& Mobility</div>
+          </div>
+          <div class="case-body">
+            <div class="case-detail"><div class="case-detail-label">Age</div><div class="case-detail-val">74 years</div></div>
+            <div class="case-detail"><div class="case-detail-label">Diagnosis</div><div class="case-detail-val">8 years ago</div></div>
+            <div class="case-detail"><div class="case-detail-label">Activity</div><div class="case-detail-val">Mostly sedentary, requires daily support</div></div>
+            <div class="case-detail"><div class="case-detail-label">Symptoms</div><div class="case-detail-val">Significant stiffness, slower walking, reduced strength</div></div>
+            <div class="case-goals">
+              <div class="case-goals-title">Programme Approach</div>
+              <div class="case-goal">Sit-to-stand practice — supported, slow progressions</div>
+              <div class="case-goal">Resistance band exercises — seated variations</div>
+              <div class="case-goal">Mobility drills for shoulders and hips</div>
+              <div class="case-goal">Gentle balance exercises with chair support</div>
+              <div class="case-goal">Focus: maintaining independence in daily activities</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub">Goal Setting with Clients</h3>
+      <div class="callout">
+        <span class="callout-icon">🎯</span>
+        <div class="callout-text"><strong>Effective goals are specific, realistic, and meaningful to the client.</strong> Rather than general goals like "get fitter", focus on functional outcomes: "Walk to the shops without stopping", "Stand up from my chair without using my hands", "Turn around safely without losing balance".</div>
+      </div>
+      <div class="content-grid">
+        <div class="content-block">
+          <div class="block-label slate">Monitoring Progress</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Observe changes in strength, balance, and walking ability</li>
+            <li><span class="arr">→</span>Simple functional tests: sit-to-stand count, timed walk</li>
+            <li><span class="arr">→</span>Client self-reported confidence and energy levels</li>
+            <li><span class="arr">→</span>Review progress every 6–8 weeks</li>
+            <li><span class="arr">→</span>Adjust programme based on what you observe</li>
+          </ul>
+        </div>
+        <div class="content-block teal">
+          <div class="block-label teal">Supporting Long-Term Participation</div>
+          <ul class="tl">
+            <li><span class="arr">→</span>Set realistic, achievable short-term goals</li>
+            <li><span class="arr">→</span>Celebrate improvements, however small</li>
+            <li><span class="arr">→</span>Build routines that fit around daily life</li>
+            <li><span class="arr">→</span>Encourage physical activity outside formal sessions</li>
+            <li><span class="arr">→</span>Involve caregivers where appropriate</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="takeaways">
+        <h4>📌 Key Takeaways</h4>
+        <div class="takeaways-grid">
+          <div class="takeaway-item">Case studies bridge the gap between theory and real-world practice</div>
+          <div class="takeaway-item">Programmes must be tailored to individual symptoms, ability, and goals — not condition stage alone</div>
+          <div class="takeaway-item">Functional goals with real-world relevance motivate long-term participation</div>
+          <div class="takeaway-item">Track progress regularly using simple functional observations and client feedback</div>
+          <div class="takeaway-item">Celebrate all improvements — confidence and independence are as important as physical gains</div>
+          <div class="takeaway-item">Long-term adherence is one of the most impactful outcomes you can achieve for clients</div>
+        </div>
+      </div>
+
+      <!-- QUIZ M7 -->
+      <div style="margin-top:32px;">
+        <div class="section-eyebrow">Knowledge Check</div>
+        <div class="quiz-wrapper" id="quiz-m7">
+          <div class="quiz-questions-wrapper">
+            <div class="quiz-q-block active" data-q="0" data-correct="2">
+              <div class="quiz-header"><div class="quiz-title">Module 7 Quiz</div><div class="quiz-counter">Question 1 of 3</div></div>
+              <div class="quiz-q">For Case Study 2 (68 years, balance difficulties and occasional freezing), which should be the primary programme focus?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',0)"><span class="quiz-opt-letter">A</span>High-intensity aerobic exercise to improve cardiovascular fitness</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',0)"><span class="quiz-opt-letter">B</span>Flexibility training only to reduce stiffness</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',0)"><span class="quiz-opt-letter">C</span>Supported balance training, gait work with cueing strategies, and lower body strength to reduce falls risk</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',0)"><span class="quiz-opt-letter">D</span>Cognitive exercises to improve concentration during movement</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. This client's primary needs are reducing falls risk and rebuilding movement confidence. Supported balance exercises, gait training with cueing, and lower body strength all directly address this.</div>
+              <div class="quiz-feedback wrong-fb">✗ This client's primary concerns are balance difficulties and freezing — so the focus should be supported balance training, gait work with cueing strategies, and lower body strength to reduce falls risk.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m7',0)" id="check-m7-0">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m7',0)" id="next-m7-0" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="1" data-correct="0" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 7 Quiz</div><div class="quiz-counter">Question 2 of 3</div></div>
+              <div class="quiz-q">Which of the following is the most effective type of goal to set for a Parkinson's client?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',1)"><span class="quiz-opt-letter">A</span>"Stand up from my kitchen chair without using my hands by my next assessment"</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',1)"><span class="quiz-opt-letter">B</span>"Get generally fitter over the next few months"</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',1)"><span class="quiz-opt-letter">C</span>"Exercise more"</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',1)"><span class="quiz-opt-letter">D</span>"Try to improve balance somehow"</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Specific, functional goals with a clear outcome and timeframe are most effective. "Stand up from my kitchen chair without using my hands" is specific, meaningful to daily life, and clearly measurable.</div>
+              <div class="quiz-feedback wrong-fb">✗ The most effective goal is "Stand up from my kitchen chair without using my hands by my next assessment" — it's specific, functional, meaningful to daily independence, and clearly measurable.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m7',1)" id="check-m7-1">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-m7',1)" id="next-m7-1" style="display:none">Next →</button></div>
+            </div>
+            <div class="quiz-q-block" data-q="2" data-correct="3" style="display:none">
+              <div class="quiz-header"><div class="quiz-title">Module 7 Quiz</div><div class="quiz-counter">Question 3 of 3</div></div>
+              <div class="quiz-q">How often should you review and reassess a client's programme?</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',3)"><span class="quiz-opt-letter">A</span>Only when the client requests it</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',3)"><span class="quiz-opt-letter">B</span>Once per year at an annual check</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',3)"><span class="quiz-opt-letter">C</span>Every session using detailed clinical assessments</div>
+                <div class="quiz-option" onclick="selectAnswer(this,'quiz-m7',3)"><span class="quiz-opt-letter">D</span>Every 6–8 weeks using simple functional observations and client feedback</div>
+              </div>
+              <div class="quiz-feedback correct-fb">✓ Correct. Regular reassessment every 6–8 weeks allows you to track improvements, adjust programme difficulty, and keep goals relevant. Simple functional observations are sufficient — no complex clinical tests needed.</div>
+              <div class="quiz-feedback wrong-fb">✗ Reviewing every 6–8 weeks is the appropriate frequency. This allows time to see adaptations while keeping the programme fresh and relevant. Simple observations and client feedback are sufficient for these reviews.</div>
+              <div><button class="quiz-btn" onclick="checkAnswer('quiz-m7',2)" id="check-m7-2">Check Answer</button><button class="quiz-btn next" onclick="finishQuiz('quiz-m7')" id="next-m7-2" style="display:none">See Results</button></div>
+            </div>
+            <div class="quiz-score" id="score-m7">
+              <div class="quiz-score-num" id="score-num-m7"></div>
+              <div class="quiz-score-label">Questions Correct</div>
+              <div class="quiz-score-msg" id="score-msg-m7"></div>
+              <button class="quiz-btn" onclick="scrollToModule('assessment')">Proceed to Final Assessment →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="module-nav-footer">
+      <button class="nav-btn secondary" onclick="scrollToModule('m6')">← Module 6</button>
+      <button class="nav-btn" onclick="scrollToModule('assessment')">Final Assessment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSESSMENT -->
+<div class="content-section" id="assessment">
+  <div class="section-eyebrow">Final Assessment</div>
+  <h2 class="section-heading">Test Your Knowledge</h2>
+  <p class="section-intro">The final assessment covers all seven modules. Complete both components to qualify for your Parkinson's Exercise Specialist certificate.</p>
+
+  <div class="content-grid">
+    <div class="content-block" style="background:#fff;">
+      <div class="block-label teal">📝 Part 1: Knowledge Quiz</div>
+      <p style="font-size:14px;color:var(--slate);margin-bottom:14px;">A 20–30 question test covering all modules. Includes multiple choice, true/false, and scenario-based questions.</p>
+      <ul class="tl">
+        <li><span class="arr">→</span>Covers all 7 modules</li>
+        <li><span class="arr">→</span>Scenario-based questions test applied knowledge</li>
+        <li><span class="arr">→</span>Pass mark: 70%</li>
+        <li><span class="arr">→</span>Can be retaken if needed</li>
+      </ul>
+    </div>
+    <div class="content-block" style="background:#fff;">
+      <div class="block-label gold">📋 Part 2: Programme Design Task</div>
+      <p style="font-size:14px;color:var(--slate);margin-bottom:14px;">Design a safe, appropriate exercise programme for one of the course case study profiles. Demonstrate your ability to apply programming principles.</p>
+      <ul class="tl">
+        <li><span class="arr gold">→</span>Choose one of the three case study profiles</li>
+        <li><span class="arr gold">→</span>Design a 4-week progressive programme</li>
+        <li><span class="arr gold">→</span>Include safety considerations and adaptations</li>
+        <li><span class="arr gold">→</span>Set measurable goals and progress markers</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SAMPLE FINAL QUIZ -->
+  <div class="section-eyebrow" style="margin-top:16px;">Sample Final Assessment Questions</div>
+  <div class="quiz-wrapper" id="quiz-final">
+    <div class="quiz-questions-wrapper">
+      <div class="quiz-q-block active" data-q="0" data-correct="1">
+        <div class="quiz-header"><div class="quiz-title">Final Assessment — Sample</div><div class="quiz-counter">Question 1 of 5</div></div>
+        <div class="quiz-q">An exercise professional notices that a client with Parkinson's is performing all movements with noticeably small, shuffling steps and minimal arm swing during a walking drill. Which principle should guide the programming response?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',0)"><span class="quiz-opt-letter">A</span>Reduce the intensity of the session to avoid overloading the client</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',0)"><span class="quiz-opt-letter">B</span>Apply movement amplitude training — use verbal and visual cues to encourage larger, more deliberate steps and arm swings</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',0)"><span class="quiz-opt-letter">C</span>Switch to seated exercises to remove the movement challenge</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',0)"><span class="quiz-opt-letter">D</span>End the session and refer to a neurologist immediately</div>
+        </div>
+        <div class="quiz-feedback correct-fb">✓ Excellent. This is a classic presentation of bradykinesia-related movement reduction. The response is to apply movement amplitude training — using cues like "Take big steps!" and visual floor markers to encourage larger, more deliberate movement patterns.</div>
+        <div class="quiz-feedback wrong-fb">✗ This describes typical bradykinesia-related movement reduction. The appropriate response is movement amplitude training — use verbal cues like "Take big steps" and visual floor markers to encourage larger, more deliberate movements.</div>
+        <div><button class="quiz-btn" onclick="checkAnswer('quiz-final',0)" id="check-final-0">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-final',0)" id="next-final-0" style="display:none">Next →</button></div>
+      </div>
+      <div class="quiz-q-block" data-q="1" data-correct="3" style="display:none">
+        <div class="quiz-header"><div class="quiz-title">Final Assessment — Sample</div><div class="quiz-counter">Question 2 of 5</div></div>
+        <div class="quiz-q">Which combination of exercise types is most recommended for a comprehensive Parkinson's exercise programme?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',3)"><span class="quiz-opt-letter">A</span>Aerobic exercise only, performed daily</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',3)"><span class="quiz-opt-letter">B</span>Stretching and relaxation only</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',3)"><span class="quiz-opt-letter">C</span>Strength training only, 3x per week</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',3)"><span class="quiz-opt-letter">D</span>A combination of aerobic exercise, strength training, balance work, mobility exercises, and coordination training</div>
+        </div>
+        <div class="quiz-feedback correct-fb">✓ Correct. Evidence supports a multimodal approach combining aerobic, strength, balance, mobility, and coordination training. Each component addresses different aspects of the movement challenges associated with Parkinson's.</div>
+        <div class="quiz-feedback wrong-fb">✗ A comprehensive Parkinson's programme should combine aerobic exercise, strength training, balance work, mobility exercises, and coordination training — each addressing different aspects of the condition.</div>
+        <div><button class="quiz-btn" onclick="checkAnswer('quiz-final',1)" id="check-final-1">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-final',1)" id="next-final-1" style="display:none">Next →</button></div>
+      </div>
+      <div class="quiz-q-block" data-q="2" data-correct="2" style="display:none">
+        <div class="quiz-header"><div class="quiz-title">Final Assessment — Sample</div><div class="quiz-counter">Question 3 of 5</div></div>
+        <div class="quiz-q">A client stands up quickly from a chair at the start of a session and immediately complains of dizziness. What is the most likely cause and appropriate response?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',2)"><span class="quiz-opt-letter">A</span>The client is anxious — reassure them and continue the session</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',2)"><span class="quiz-opt-letter">B</span>The client has a heart condition — stop all exercise immediately</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',2)"><span class="quiz-opt-letter">C</span>This is likely orthostatic hypotension — seat the client, allow time for blood pressure to stabilise, and ensure all position changes are slow going forward</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',2)"><span class="quiz-opt-letter">D</span>The client should drink water and immediately continue</div>
+        </div>
+        <div class="quiz-feedback correct-fb">✓ Correct. Post-positional dizziness in Parkinson's is typically orthostatic hypotension — a drop in blood pressure on standing. Seat the client, allow blood pressure to stabilise, and implement slow position changes throughout the session.</div>
+        <div class="quiz-feedback wrong-fb">✗ This is likely orthostatic hypotension — a blood pressure drop on standing. Seat the client, allow time to stabilise, and then ensure all position changes are taken slowly for the rest of the session.</div>
+        <div><button class="quiz-btn" onclick="checkAnswer('quiz-final',2)" id="check-final-2">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-final',2)" id="next-final-2" style="display:none">Next →</button></div>
+      </div>
+      <div class="quiz-q-block" data-q="3" data-correct="0" style="display:none">
+        <div class="quiz-header"><div class="quiz-title">Final Assessment — Sample</div><div class="quiz-counter">Question 4 of 5</div></div>
+        <div class="quiz-q">True or False: Two people with Parkinson's diagnosed at the same time are likely to have very similar symptoms and exercise needs.</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',0)"><span class="quiz-opt-letter">A</span>False — Parkinson's varies significantly between individuals, meaning two people with the same diagnosis may have very different symptoms, mobility levels, and exercise needs</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',0)"><span class="quiz-opt-letter">B</span>True — Parkinson's follows a predictable and consistent progression for all patients</div>
+        </div>
+        <div class="quiz-feedback correct-fb">✓ Correct. Individual variability is one of the most fundamental principles in Parkinson's exercise. No two clients should be given the same programme based on diagnosis alone — always assess and individualise.</div>
+        <div class="quiz-feedback wrong-fb">✗ This is False. Parkinson's varies enormously between individuals — in symptoms, severity, progression rate, and exercise tolerance. Programmes must always be individualised.</div>
+        <div><button class="quiz-btn" onclick="checkAnswer('quiz-final',3)" id="check-final-3">Check Answer</button><button class="quiz-btn next" onclick="nextQuestion('quiz-final',3)" id="next-final-3" style="display:none">Next →</button></div>
+      </div>
+      <div class="quiz-q-block" data-q="4" data-correct="1" style="display:none">
+        <div class="quiz-header"><div class="quiz-title">Final Assessment — Sample</div><div class="quiz-counter">Question 5 of 5</div></div>
+        <div class="quiz-q">Which of the following best describes the exercise professional's role in supporting people with Parkinson's?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',1)"><span class="quiz-opt-letter">A</span>To provide medical treatment and symptom management</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',1)"><span class="quiz-opt-letter">B</span>To design and deliver safe, progressive exercise programmes that help clients remain active, confident, and independent — and to know when to refer to healthcare professionals</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',1)"><span class="quiz-opt-letter">C</span>To replace the work of physiotherapists</div>
+          <div class="quiz-option" onclick="selectAnswer(this,'quiz-final',1)"><span class="quiz-opt-letter">D</span>To cure or reverse Parkinson's disease through exercise</div>
+        </div>
+        <div class="quiz-feedback correct-fb">✓ Correct. Exercise professionals play a vital but well-defined role: designing and delivering safe, progressive exercise programmes that help clients remain active and independent — while working collaboratively with the wider healthcare team.</div>
+        <div class="quiz-feedback wrong-fb">✗ The exercise professional's role is to design and deliver safe, progressive programmes that help clients remain active, confident, and independent — and to recognise when referral to healthcare professionals is appropriate.</div>
+        <div><button class="quiz-btn" onclick="checkAnswer('quiz-final',4)" id="check-final-4">Check Answer</button><button class="quiz-btn next" onclick="finishQuiz('quiz-final')" id="next-final-4" style="display:none">See Results</button></div>
+      </div>
+      <div class="quiz-score" id="score-final">
+        <div class="quiz-score-num" id="score-num-final"></div>
+        <div class="quiz-score-label">Sample Questions Correct</div>
+        <div class="quiz-score-msg" id="score-msg-final"></div>
+        <button class="quiz-btn" onclick="scrollToModule('certificate')">View Your Certificate →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE -->
+<div class="content-section" id="certificate">
+  <div class="section-eyebrow">Certification</div>
+  <h2 class="section-heading">Your Certificate</h2>
+  <div class="cert-block">
+    <div class="cert-icon">🎓</div>
+    <div class="cert-title">Parkinson's Exercise Specialist</div>
+    <div class="cert-subtitle">Certified by Day2 Health · In partnership with Fitterstock</div>
+    <div class="cert-reqs">
+      <div class="cert-req">Complete all 7 course modules</div>
+      <div class="cert-req">Pass all module knowledge checks</div>
+      <div class="cert-req">Pass the final knowledge quiz (70%+)</div>
+      <div class="cert-req">Submit the programme design assignment</div>
+    </div>
+    <div class="cert-valid">Certificate valid for 2–3 years · Renewable via refresher content · Badge available for professional profiles</div>
+  </div>
+
+  <div style="margin-top:32px;">
+    <h3 class="sub">Day2 Parkinson's Trainer Network</h3>
+    <p class="body">On certification, graduates are invited to join the <strong class="hl">Day2 Parkinson's Trainer Network</strong> — connecting trained exercise professionals with people living with Parkinson's, healthcare providers, and the wider Day2 Health ecosystem.</p>
+    <div class="content-grid">
+      <div class="content-block teal">
+        <div class="block-label teal">Benefits for Certified Trainers</div>
+        <ul class="tl">
+          <li><span class="arr">→</span>Listing on the Day2 platform and professional directory</li>
+          <li><span class="arr">→</span>Referral opportunities from people with Parkinson's</li>
+          <li><span class="arr">→</span>Ongoing education and research updates</li>
+          <li><span class="arr">→</span>Day2 Certified badge for marketing materials</li>
+          <li><span class="arr">→</span>Access to refresher content for renewal</li>
+        </ul>
+      </div>
+      <div class="content-block">
+        <div class="block-label slate">Use Your Badge On</div>
+        <ul class="tl">
+          <li><span class="arr">→</span>Your professional website and social profiles</li>
+          <li><span class="arr">→</span>Gym and studio listings</li>
+          <li><span class="arr">→</span>Email signatures and business cards</li>
+          <li><span class="arr">→</span>LinkedIn profile and credentials</li>
+          <li><span class="arr">→</span>Client-facing marketing materials</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── NAV ──
+function navClick(el){
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  if(window.innerWidth<=900) document.getElementById('sidebar').classList.remove('open');
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+function scrollToModule(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  // update nav
+  document.querySelectorAll('.nav-item').forEach(i=>{
+    if(i.getAttribute('href')==='#'+id) i.classList.add('active');
+    else i.classList.remove('active');
+  });
+}
+
+// scroll spy
+const sections=['overview','m1','m2','m3','m4','m5','m6','m7','assessment','certificate'];
+window.addEventListener('scroll',()=>{
+  const scrollY=window.scrollY+200;
+  let current='overview';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.offsetTop<=scrollY) current=id;
+  });
+  document.querySelectorAll('.nav-item').forEach(i=>{
+    i.classList.toggle('active',i.getAttribute('href')==='#'+current);
+  });
+});
+
+// ── QUIZ ENGINE ──
+const quizState={};
+
+function getQuiz(qid){
+  if(!quizState[qid]) quizState[qid]={score:0,currentQ:0,answered:false,selected:null};
+  return quizState[qid];
+}
+
+function selectAnswer(optEl, qid, qIdx){
+  const state=getQuiz(qid);
+  if(state.answered) return;
+  const quiz=document.getElementById(qid);
+  const block=quiz.querySelector('.quiz-q-block.active');
+  block.querySelectorAll('.quiz-option').forEach(o=>o.classList.remove('selected'));
+  optEl.classList.add('selected');
+  const opts=Array.from(block.querySelectorAll('.quiz-option'));
+  state.selected=opts.indexOf(optEl);
+}
+
+function checkAnswer(qid, qIdx){
+  const state=getQuiz(qid);
+  if(state.answered) return;
+  const quiz=document.getElementById(qid);
+  const block=quiz.querySelector('.quiz-q-block.active');
+  const correct=parseInt(block.dataset.correct);
+  const opts=Array.from(block.querySelectorAll('.quiz-option'));
+  const fbs=block.querySelectorAll('.quiz-feedback');
+  
+  if(state.selected===null){
+    // flash options
+    opts.forEach(o=>{o.style.border='1px solid rgba(194,74,53,0.5)';setTimeout(()=>o.style.border='',600)});
+    return;
+  }
+  
+  state.answered=true;
+  opts[state.selected].classList.add(state.selected===correct?'correct':'wrong');
+  if(state.selected!==correct) opts[correct].classList.add('correct');
+  if(state.selected===correct) state.score++;
+  
+  fbs[state.selected===correct?0:1].classList.add('show');
+  
+  document.getElementById('check-'+qid.replace('quiz-','')+'-'+qIdx).disabled=true;
+  document.getElementById('next-'+qid.replace('quiz-','')+'-'+qIdx).style.display='inline-block';
+}
+
+function nextQuestion(qid, currentIdx){
+  const quiz=document.getElementById(qid);
+  const blocks=quiz.querySelectorAll('.quiz-q-block');
+  blocks[currentIdx].style.display='none';
+  if(currentIdx+1<blocks.length){
+    blocks[currentIdx+1].style.display='block';
+    getQuiz(qid).answered=false;
+    getQuiz(qid).selected=null;
+  }
+}
+
+function finishQuiz(qid){
+  const quiz=document.getElementById(qid);
+  const state=getQuiz(qid);
+  const blocks=quiz.querySelectorAll('.quiz-q-block');
+  blocks.forEach(b=>b.style.display='none');
+  
+  const total=blocks.length;
+  const score=state.score;
+  const pct=Math.round(score/total*100);
+  
+  const scoreEl=document.getElementById('score-'+qid.replace('quiz-',''));
+  document.getElementById('score-num-'+qid.replace('quiz-','')).textContent=score+'/'+total;
+  const msg=pct>=80?'Excellent work! You have a strong understanding of this module.':pct>=60?'Good effort. Review the topics where you missed questions before moving on.':'Consider revisiting this module before continuing.';
+  document.getElementById('score-msg-'+qid.replace('quiz-','')).textContent=msg;
+  scoreEl.classList.add('show');
+  
+  // update progress
+  updateProgress();
+  // mark nav as completed
+  const mNum={'quiz-m1':'m1','quiz-m2':'m2','quiz-m3':'m3','quiz-m4':'m4','quiz-m5':'m5','quiz-m6':'m6','quiz-m7':'m7','quiz-final':'assessment'}[qid];
+  if(mNum){
+    document.querySelector('.nav-item[href="#'+mNum+'"]')?.classList.add('completed');
+  }
+}
+
+function updateProgress(){
+  const completed=Object.keys(quizState).filter(k=>quizState[k].score!==undefined&&document.getElementById('score-'+k.replace('quiz-',''))?.classList.contains('show')).length;
+  const total=8; // 7 modules + final
+  const pct=Math.round(completed/total*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=completed+' of 7 modules complete';
+}
+</script>
+</body>
+</html>
